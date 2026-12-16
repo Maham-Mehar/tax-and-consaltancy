@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 540" fill="none" role="img" aria-label="Business owner and adviser reviewing documents at an office desk">
+  <rect width="960" height="540" fill="#0e1a2e"/>
+  <rect x="40" y="40" width="880" height="460" rx="12" fill="#152238"/>
+  <circle cx="720" cy="200" r="48" fill="#244B83" opacity="0.5"/>
+  <circle cx="640" cy="240" r="40" fill="#D6AA59" opacity="0.35"/>
+  <rect x="120" y="300" width="420" height="24" rx="4" fill="#244B83" opacity="0.4"/>
+  <rect x="120" y="340" width="360" height="16" rx="4" fill="#fff" opacity="0.08"/>
+  <rect x="120" y="368" width="300" height="16" rx="4" fill="#fff" opacity="0.06"/>
+  <rect x="520" y="280" width="320" height="180" rx="8" fill="#101C35" stroke="#D6AA59" stroke-opacity="0.3"/>
+  <text x="480" y="500" text-anchor="middle" fill="#737D8D" font-family="system-ui,sans-serif" font-size="14">Replace with accutax-tax-consultancy-hero.webp</text>
+</svg>

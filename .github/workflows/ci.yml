@@ -1,0 +1,45 @@
+name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+jobs:
+  quality:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16
+        env:
+          POSTGRES_USER: accutax
+          POSTGRES_PASSWORD: accutax
+          POSTGRES_DB: accutax_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd pg_isready
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    env:
+      ACCUTAX_DATABASE_URL: postgresql://accutax:accutax@localhost:5432/accutax_test
+      AUTH_SECRET: ci-test-secret-minimum-32-characters-long
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run db:generate
+      - run: npx prisma db push --schema=packages/database/prisma/schema.prisma
+      - run: npm run lint
+      - run: npm run test
+      - run: npm run build:website
+      - run: npm run build:admin
+      - name: Install Playwright browsers
+        run: npx playwright install chromium --with-deps
+      - run: npm run e2e:website
+      - run: npm run e2e:admin

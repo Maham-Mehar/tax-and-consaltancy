@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 600" fill="none" role="img" aria-label="Two professionals discussing business records during a consultation">
+  <rect width="800" height="600" fill="#F7F9FA"/>
+  <rect x="80" y="120" width="640" height="400" rx="16" fill="#E8EEF4"/>
+  <circle cx="300" cy="280" r="56" fill="#168A8A" opacity="0.25"/>
+  <circle cx="500" cy="300" r="56" fill="#102B46" opacity="0.2"/>
+  <rect x="160" y="380" width="480" height="12" rx="4" fill="#102B46" opacity="0.1"/>
+  <rect x="160" y="408" width="400" height="12" rx="4" fill="#102B46" opacity="0.08"/>
+</svg>

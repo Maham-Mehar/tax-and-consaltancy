@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 400" fill="none" role="img" aria-label="Organised desk with a calculator, notebook and document folder">
+  <rect width="1200" height="400" fill="#F7F9FA"/>
+  <rect x="0" y="0" width="700" height="400" fill="#F7F9FA"/>
+  <rect x="700" y="40" width="440" height="320" rx="12" fill="#E0EBE8"/>
+  <rect x="820" y="120" width="120" height="160" rx="8" fill="#168A8A" opacity="0.35"/>
+  <rect x="960" y="140" width="100" height="120" rx="6" fill="#102B46" opacity="0.15"/>
+  <rect x="880" y="200" width="80" height="50" rx="4" fill="#D6AA59" opacity="0.4"/>
+</svg>

@@ -1,0 +1,35 @@
+{
+  "name": "accutax",
+  "version": "0.1.0",
+  "private": true,
+  "workspaces": [
+    "apps/*",
+    "packages/*"
+  ],
+  "scripts": {
+    "dev": "npm run dev --workspace=@accutax/website",
+    "dev:website": "npm run dev --workspace=@accutax/website",
+    "dev:admin": "npm run dev --workspace=@accutax/admin",
+    "build": "npm run build --workspaces --if-present",
+    "build:website": "npm run build --workspace=@accutax/website",
+    "build:admin": "npm run build --workspace=@accutax/admin",
+    "lint": "npm run lint --workspaces --if-present",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "db:generate": "npm run db:generate --workspace=@accutax/database",
+    "db:migrate": "npm run db:migrate --workspace=@accutax/database",
+    "db:push": "npm run db:push --workspace=@accutax/database",
+    "db:seed": "npm run db:seed --workspace=@accutax/database",
+    "e2e:website": "npm run e2e --workspace=@accutax/website",
+    "e2e:admin": "npm run e2e --workspace=@accutax/admin"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.56.1",
+    "@testing-library/react": "^16.3.0",
+    "@vitejs/plugin-react": "^5.1.0",
+    "jsdom": "^27.2.0",
+    "turbo": "^2.6.3",
+    "typescript": "^5.9.3",
+    "vitest": "^4.0.14"
+  }
+}
