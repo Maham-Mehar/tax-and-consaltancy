@@ -21,7 +21,7 @@ export const HOMEPAGE_SERVICES = [
     id: "income-tax",
     title: "Income Tax Return Filing",
     description:
-      "Support with organising income records, preparing tax returns and completing authorised filings based on your circumstances.",
+      "Organise income records, prepare tax returns and complete authorised filings based on your needs.",
     cta: "Explore Tax Filing",
     href: "/services/fbr-tax-filing",
     contactService: "Income Tax Return Filing",
@@ -30,7 +30,7 @@ export const HOMEPAGE_SERVICES = [
     id: "ntn",
     title: "NTN & Tax Registration",
     description:
-      "Get help with FBR registration, business particulars and the information needed to maintain your tax registration profile.",
+      "Get help with FBR registration, business particulars and maintaining your tax registration profile.",
     cta: "Explore NTN Registration",
     href: "/services/ntn-registration",
     contactService: "NTN & Tax Registration",
@@ -39,7 +39,7 @@ export const HOMEPAGE_SERVICES = [
     id: "bookkeeping",
     title: "Accounting & Bookkeeping",
     description:
-      "Keep transactions, bank records and expenses organised, with financial reports that help you understand your business performance.",
+      "Organise transactions, bank records and expenses with financial reports to track business performance.",
     cta: "Explore Bookkeeping",
     href: "/#contact",
     contactService: "Accounting & Bookkeeping",
@@ -48,7 +48,7 @@ export const HOMEPAGE_SERVICES = [
     id: "sales-tax",
     title: "Sales Tax Support",
     description:
-      "Understand relevant federal or provincial sales tax requirements and get help preparing registration documents and returns within your agreed service scope.",
+      "Understand sales tax requirements and get professional help with registration and return filing.",
     cta: "Discuss Sales Tax",
     href: "/#contact",
     contactService: "Sales Tax Support",
@@ -57,7 +57,7 @@ export const HOMEPAGE_SERVICES = [
     id: "business-setup",
     title: "Business & Company Registration",
     description:
-      "Understand your business setup options and get support with registration documents, SECP company incorporation requirements and the next compliance steps.",
+      "Get expert guidance on business registration, SECP incorporation, legal documents and compliance.",
     cta: "Explore Business Setup",
     href: "/services",
     contactService: "Business & Company Registration",
@@ -66,7 +66,7 @@ export const HOMEPAGE_SERVICES = [
     id: "consultancy",
     title: "Business Consultancy",
     description:
-      "Get practical support with budgets, cash flow and financial processes, helping you plan the next stage of your business.",
+      "Get practical support with budgets, cash flow and financial processes to plan your business growth.",
     cta: "Discuss Your Business",
     href: "/#contact",
     contactService: "Business Consultancy",
@@ -90,14 +90,12 @@ export const ABOUT_COPY = {
 
 export const ADVANTAGE_COPY = {
   eyebrow: "A MORE ORGANISED WAY TO WORK",
-  h2: "One Plan for Your Tax and Business Needs",
-  body: "Bring tax, bookkeeping and business compliance into a coordinated workflow. Know which documents are needed, what work is included and what happens next, with support that connects your records to your business decisions.",
-  benefits: [
-    "Agreed Scope",
-    "Clear Document Requirements",
-    "Connected Financial Support",
-  ] as const,
-  cta: "Discuss Your Business Needs",
+  ctaCard: {
+    titleLead: "Ready to Simplify Your",
+    titleAccent: "Tax & Business Matters?",
+    subline: "Get clear guidance and professional support for your business.",
+    cta: "Discuss Your Business Needs",
+  },
 } as const;
 
 export const PROCESS_COPY = {
@@ -124,16 +122,6 @@ export const PROCESS_STEPS = [
     description:
       "We review the information provided, identify missing details and prepare the relevant accounts, calculations or documents.",
   },
-  {
-    title: "04 — Confirm & Complete",
-    description:
-      "You review the prepared information before authorised submissions or agreed deliverables are completed.",
-  },
-  {
-    title: "05 — Plan What Comes Next",
-    description:
-      "Receive the relevant records and acknowledgements, with guidance on upcoming work covered by your service plan.",
-  },
 ] as const;
 
 export const WHY_COPY = {
@@ -148,12 +136,12 @@ export const WHY_CHOOSE = [
   {
     title: "Clear Communication",
     description:
-      "Understand the work, the information required and the decisions you need to make, without unnecessary jargon.",
+      "Understand the work, required information, and key decisions without unnecessary jargon.",
   },
   {
     title: "Support That Fits",
     description:
-      "Choose services around your business activities, record volume and current requirements.",
+      "Choose services based on your business activities, record volume, and current needs.",
   },
   {
     title: "Organised Documentation",
@@ -173,7 +161,39 @@ export const WHY_CHOOSE = [
   {
     title: "Ongoing Support Options",
     description:
-      "Connect one-off requirements with monthly accounting and compliance support where agreed.",
+      "Connect one-time requirements with ongoing accounting and compliance support.",
+  },
+] as const;
+
+export const TAX_CALCULATORS_COPY = {
+  eyebrow: "TAX TOOLS",
+  h2: "Tax Calculators",
+} as const;
+
+export const TAX_CALCULATORS = [
+  {
+    id: "income-tax",
+    title: "Income Tax Calculator",
+    description: "Salary, individual and business income tax estimates.",
+    href: "/#contact",
+  },
+  {
+    id: "sales-tax",
+    title: "Sales Tax Calculator",
+    description: "Calculate sales tax on goods, services and invoices.",
+    href: "/#contact",
+  },
+  {
+    id: "withholding",
+    title: "Withholding Tax Calculator",
+    description: "Estimate tax deductions on payments and transactions.",
+    href: "/#contact",
+  },
+  {
+    id: "business-aop",
+    title: "Business & AOP Tax Calculator",
+    description: "Estimate tax for sole proprietors, AOPs and businesses.",
+    href: "/#contact",
   },
 ] as const;
 

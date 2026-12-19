@@ -1,8 +1,14 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Reveal } from "@/components/design-system/reveal";
 import { ADVANTAGE_COPY, WHY_CHOOSE, WHY_COPY } from "../data/homepage-content";
+import taxShieldBanner from "../../../../public/images/Tax-Shield-Banner.png";
 
 const BRAND_GRADIENT = "bg-[linear-gradient(135deg,#01c2fd_0%,#0088fc_50%,#0136e9_100%)]";
+
+/** Tighter than `.ax-container` so the hex grid breathes closer to the edges. */
+const ADVANTAGE_INSET =
+  "mx-auto w-full max-w-[79rem] px-4 sm:px-6 lg:px-12";
 
 /** Numbered hexagon badge in the logo gradient. */
 function HexBadge({ n }: { n: number }) {
@@ -61,11 +67,11 @@ export function AdvantageBannerSection() {
   return (
     <section className="relative bg-ax-surface pb-16 lg:pb-24" aria-labelledby="advantage-heading">
       {/* navy band */}
-      <div className="relative overflow-hidden bg-[linear-gradient(120deg,#070a3f_0%,#0b0d56_45%,#101a7a_100%)] pb-40 pt-20 lg:pb-48 lg:pt-24">
+      <div className="relative overflow-hidden bg-[linear-gradient(120deg,#070a3f_0%,#0b0d56_45%,#101a7a_100%)] pb-32 pt-16 lg:pb-40 lg:pt-20">
         <HexNetwork />
-        <div className="ax-container relative grid items-center gap-12 lg:grid-cols-[1fr_minmax(0,0.8fr)_1fr] lg:gap-10">
+        <div className={`${ADVANTAGE_INSET} relative grid items-center gap-10 lg:grid-cols-[1fr_minmax(0,0.8fr)_1fr] lg:gap-8`}>
           <Reveal>
-            <ul className="space-y-10">
+            <ul className="space-y-8">
               {left.map((item, i) => (
                 <Point key={item.title} n={i + 1} item={item} />
               ))}
@@ -86,7 +92,7 @@ export function AdvantageBannerSection() {
           </Reveal>
 
           <Reveal delay={0.12}>
-            <ul className="space-y-10">
+            <ul className="space-y-8">
               {right.map((item, i) => (
                 <Point key={item.title} n={i + 4} item={item} />
               ))}
@@ -95,34 +101,50 @@ export function AdvantageBannerSection() {
         </div>
       </div>
 
-      {/* white card overlapping the band */}
-      <div className="ax-container relative -mt-28 lg:-mt-32">
+      {/* white CTA card overlapping the band */}
+      <div className={`${ADVANTAGE_INSET} relative -mt-24 lg:-mt-24`}>
         <Reveal>
-          <div className="rounded-2xl bg-ax-surface px-6 py-10 shadow-[0_24px_60px_-24px_rgba(11,13,86,0.35)] ring-1 ring-ax-border md:px-12">
-            <div className="grid items-center gap-10 lg:grid-cols-[1.25fr_repeat(3,1fr)]">
-              <div>
-                <h3 className="font-display text-2xl font-semibold leading-snug text-ax-navy">{ADVANTAGE_COPY.h2}</h3>
+          <div className="relative w-full overflow-hidden rounded-[2rem] bg-white leading-none shadow-[0_28px_80px_-40px_rgba(11,13,86,0.38)] ring-1 ring-ax-border/70 md:rounded-[2.5rem]">
+            <Image
+              src={taxShieldBanner}
+              alt=""
+              width={taxShieldBanner.width}
+              height={taxShieldBanner.height}
+              className="mx-auto block h-auto w-full max-h-[128px] max-w-none object-contain object-center sm:max-h-[182px] lg:max-h-[196px]"
+              sizes="100vw"
+              priority
+            />
+
+            <div className="absolute inset-0 flex flex-col items-center justify-center gap-2 px-4 py-2 sm:gap-3 sm:px-5 lg:flex-row lg:items-center lg:justify-end lg:gap-5 lg:py-0 lg:pl-[26%] lg:pr-6 xl:pl-[28%] xl:pr-8">
+              <div className="min-w-0 flex-1 text-center lg:text-left">
+                <h3 className="font-display text-[1.05rem] font-semibold leading-tight tracking-tight sm:text-[1.12rem] md:text-[1.18rem] lg:text-[1.28rem] lg:whitespace-nowrap">
+                  <span className="text-ax-navy">{ADVANTAGE_COPY.ctaCard.titleLead} </span>
+                  <span className="text-[#0088fc]">{ADVANTAGE_COPY.ctaCard.titleAccent}</span>
+                </h3>
+                <p className="mx-auto mt-1.5 max-w-md text-xs leading-snug text-ax-text-muted sm:text-[0.8125rem] lg:mx-0 lg:max-w-lg">
+                  {ADVANTAGE_COPY.ctaCard.subline}
+                </p>
+              </div>
+
+              <div className="flex shrink-0 justify-center lg:justify-end">
                 <Link
                   href="/#contact"
-                  className={`mt-6 inline-flex rounded-lg ${BRAND_GRADIENT} px-6 py-3 text-sm font-semibold text-white shadow-[0_6px_18px_-6px_rgba(0,136,252,0.6)] transition hover:brightness-110`}
+                  className={`group inline-flex items-center gap-2.5 rounded-lg ${BRAND_GRADIENT} py-3 pe-5 ps-6 text-sm font-semibold text-white shadow-[0_8px_22px_-8px_rgba(0,136,252,0.7)] transition hover:brightness-110 sm:text-[0.9375rem]`}
                 >
-                  {ADVANTAGE_COPY.cta}
+                  {ADVANTAGE_COPY.ctaCard.cta}
+                  <svg
+                    viewBox="0 0 16 16"
+                    className="h-5 w-5 shrink-0 transition group-hover:rotate-45"
+                    fill="none"
+                    stroke="currentColor"
+                    strokeWidth={1.8}
+                    aria-hidden
+                  >
+                    <path d="M4.5 11.5l7-7M6 4.5h5.5V10" strokeLinecap="round" strokeLinejoin="round" />
+                  </svg>
                 </Link>
               </div>
-              {ADVANTAGE_COPY.benefits.map((label) => (
-                <div key={label} className="flex flex-col items-center text-center lg:border-l lg:border-ax-border lg:px-4">
-                  <span className={`flex h-12 w-12 items-center justify-center rounded-lg ${BRAND_GRADIENT} text-white`}>
-                    <svg viewBox="0 0 16 16" className="h-5 w-5" fill="none" stroke="currentColor" strokeWidth={2.2} aria-hidden>
-                      <path d="M3.5 8.5l3 3 6-7" strokeLinecap="round" strokeLinejoin="round" />
-                    </svg>
-                  </span>
-                  <p className="mt-4 font-display text-lg font-semibold text-[#0088fc]">{label}</p>
-                </div>
-              ))}
             </div>
-            <p className="mt-8 border-t border-ax-border pt-6 text-sm leading-relaxed text-ax-text-muted">
-              {ADVANTAGE_COPY.body}
-            </p>
           </div>
         </Reveal>
       </div>

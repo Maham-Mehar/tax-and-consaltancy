@@ -19,7 +19,7 @@ export function AboutSection() {
   return (
     <section
       id="about"
-      className="relative scroll-mt-24 overflow-hidden bg-white py-12 md:py-16 lg:py-[4.5rem]"
+      className="relative scroll-mt-24 overflow-hidden bg-white py-12 md:py-16 "
       aria-labelledby="about-heading"
     >
       <div
@@ -37,13 +37,6 @@ export function AboutSection() {
             </div>
           </div>
         </Reveal>
-
-        <span
-          className="pointer-events-none absolute bottom-0 right-4 font-display text-sm font-medium text-[#9aa8bc] sm:right-8 lg:right-18"
-          aria-hidden
-        >
-          01
-        </span>
       </div>
     </section>
   );

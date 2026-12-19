@@ -4,6 +4,8 @@ import { Reveal } from "@/components/design-system/reveal";
 import { ServiceIcon } from "../components/service-icon";
 import { HERO_COPY, HOMEPAGE_SERVICES, SERVICES_SECTION_COPY } from "../data/homepage-content";
 
+const PAGE_GUTTER = "mx-4 sm:mx-8 lg:mx-18";
+
 type Service = (typeof HOMEPAGE_SERVICES)[number];
 
 function serviceHref(service: Service) {
@@ -39,10 +41,10 @@ export function ServicesOverviewSection() {
   return (
     <section
       id="services"
-      className="relative scroll-mt-24 overflow-hidden bg-ax-surface py-20 lg:py-28"
+      className="relative scroll-mt-24 overflow-hidden bg-ax-surface pt-4 pb-13"
       aria-labelledby="services-heading"
     >
-      <div className="ax-container">
+      <div className={PAGE_GUTTER}>
         <Reveal className="max-w-3xl text-left">
           <p className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#0088fc] sm:text-[0.8125rem]">
             Our Services
@@ -58,7 +60,7 @@ export function ServicesOverviewSection() {
           </p>
         </Reveal>
 
-        <div className="mt-12 grid gap-x-10 lg:mt-16 lg:grid-cols-[1fr_minmax(0,0.95fr)_1fr] lg:items-center">
+        <div className="mt-12 grid gap-x-10 lg:mt-2 lg:grid-cols-[1fr_minmax(0,0.95fr)_1fr] lg:items-center max-w-7xl mx-auto">
           <Reveal>
             <ul>
               {left.map((s, i) => (
