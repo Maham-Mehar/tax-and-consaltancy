@@ -1,6 +1,5 @@
 import { Suspense } from "react";
 import { PrimaryButton, SecondaryButton } from "@/components/design-system/buttons";
-import { Reveal } from "@/components/design-system/reveal";
 import { CONTACT_COPY } from "../data/homepage-content";
 import { ContactEnquiryForm } from "./contact-enquiry-form";
 
@@ -13,7 +12,7 @@ export function ContactSection() {
     >
       <div className="ax-container">
         <div className="grid gap-14 lg:grid-cols-2 lg:gap-16">
-          <Reveal>
+          <div>
             <h2
               id="contact-heading"
               className="font-display text-3xl font-semibold text-ax-navy md:text-4xl"
@@ -27,14 +26,12 @@ export function ContactSection() {
               <PrimaryButton href="#contact-form">{CONTACT_COPY.primaryCta}</PrimaryButton>
               <SecondaryButton href="#contact-form">{CONTACT_COPY.secondaryCta}</SecondaryButton>
             </div>
-          </Reveal>
-          <Reveal delay={0.08}>
-            <div id="contact-form" className="ax-card rounded-2xl p-6 md:p-9">
-              <Suspense fallback={null}>
-                <ContactEnquiryForm />
-              </Suspense>
-            </div>
-          </Reveal>
+          </div>
+          <div id="contact-form" className="ax-card rounded-2xl p-6 md:p-9">
+            <Suspense fallback={null}>
+              <ContactEnquiryForm />
+            </Suspense>
+          </div>
         </div>
       </div>
     </section>

@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useEffect, useState } from "react";
-import { PrimaryButton } from "@/components/design-system/buttons";
+import { GradientArrowLink } from "@/components/design-system/buttons";
 
 const NAV = [
   { label: "Home", href: "/" },
@@ -58,9 +58,9 @@ export function SiteHeader() {
         </nav>
 
         <div className="hidden xl:block">
-          <PrimaryButton href="/#contact" className="!py-2.5 !text-sm">
+          <GradientArrowLink href="/#contact" className="py-2.5 ps-5 text-sm md:text-sm">
             Book a Consultation
-          </PrimaryButton>
+          </GradientArrowLink>
         </div>
 
         <button
@@ -88,9 +88,9 @@ export function SiteHeader() {
                 {item.label}
               </Link>
             ))}
-            <PrimaryButton href="/#contact" className="mt-2 w-full">
+            <GradientArrowLink href="/#contact" className="mt-2 w-full justify-center py-3 text-sm">
               Book a Consultation
-            </PrimaryButton>
+            </GradientArrowLink>
           </nav>
         </div>
       ) : null}

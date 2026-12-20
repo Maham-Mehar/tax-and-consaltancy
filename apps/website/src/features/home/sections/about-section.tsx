@@ -1,6 +1,5 @@
 import Image from "next/image";
-import { Reveal } from "@/components/design-system/reveal";
-import { PrimaryButton } from "@/components/design-system/buttons";
+import { SecondaryArrowLink } from "@/components/design-system/buttons";
 import { ABOUT_COPY, HERO_COPY } from "../data/homepage-content";
 
 const PAGE_GUTTER = "mx-4 sm:mx-8 lg:mx-18";
@@ -27,16 +26,14 @@ export function AboutSection() {
         aria-hidden
       />
       <div className={`${PAGE_GUTTER} relative`}>
-        <Reveal>
-          <div className="grid items-center gap-10 md:gap-12 lg:grid-cols-12 lg:gap-8 xl:gap-10">
+        <div className="grid items-center gap-10 md:gap-12 lg:grid-cols-12 lg:gap-8 xl:gap-10">
             <div className="lg:col-span-7">
               <AboutCoverCopy />
             </div>
             <div className="flex w-full min-w-0 items-center justify-center lg:col-span-5 lg:justify-end">
               <AboutSectionImage />
             </div>
-          </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );
@@ -77,9 +74,9 @@ function AboutCoverCopy() {
       </ul>
 
       <div className="mt-6 sm:mt-7">
-        <PrimaryButton href="/#contact" className="!py-2.5 !text-sm">
+        <SecondaryArrowLink href="/#contact" className="py-3 pe-2.5 ps-5 text-sm">
           {ABOUT_COPY.cta}
-        </PrimaryButton>
+        </SecondaryArrowLink>
       </div>
     </div>
   );

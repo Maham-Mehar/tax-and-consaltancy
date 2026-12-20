@@ -13,7 +13,6 @@ import Image from "next/image";
 import Link from "next/link";
 import { Open_Sans } from "next/font/google";
 import { AnimatePresence, motion, usePresence } from "framer-motion";
-import { HeroCoinFallback } from "./hero/hero-coin-fallback";
 import { STAGE_FOCUS, STAGE_SRC } from "./hero/hero-stage";
 import { HERO_SLIDES, HERO_TRUST_POINTS, type HeroSlide } from "./hero/hero-slides";
 
@@ -21,10 +20,7 @@ const heroFont = Open_Sans({ subsets: ["latin"], weight: ["600", "700"], display
 
 const HeroCoinCanvas = dynamic(
   () => import("./hero/hero-coin-canvas").then((m) => m.HeroCoinCanvas),
-  {
-    ssr: false,
-    loading: () => <HeroCoinFallback variant="fullBleed" />,
-  },
+  { ssr: false },
 );
 
 const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boolean).join(" ");
@@ -33,7 +29,7 @@ const cx = (...parts: (string | false | null | undefined)[]) => parts.filter(Boo
 
 /** How long each slide stays before auto-advancing. */
 const SLIDE_DURATION_MS = 7000;
-/** New copy fades in quickly; old copy fades out slowly and lingers as a faint ghost. */
+// Text crossfade: new copy fades in quickly; old dissolves slowly and lingers as a faint ghost.
 const TEXT_IN_MS = 1500;
 const TEXT_OUT_MS = 2600;
 /** The CTA pill is one shape whose width morphs from the old label to the new one. */
@@ -42,13 +38,16 @@ const CTA_RESIZE_S = 1.3;
 const TYPE_START_MS = 400;
 const TYPE_CHAR_MS = 120;
 
-/** pre = mounted but hidden, in = visible, out = dissolving away */
+/** pre = mounted but not yet revealed, in = visible, out = dissolving away */
 type Phase = "pre" | "in" | "out";
 
-const fadeStyle = (phase: Phase, reduced: boolean): CSSProperties => {
+const fadeStyle = (phase: Phase, reduced: boolean, delayMs = 0): CSSProperties => {
   if (phase === "pre") return { opacity: 0 };
   if (phase === "in")
-    return { opacity: 1, transition: `opacity ${reduced ? 250 : TEXT_IN_MS}ms cubic-bezier(0.25, 0.1, 0.25, 1)` };
+    return {
+      opacity: 1,
+      transition: `opacity ${reduced ? 250 : TEXT_IN_MS}ms cubic-bezier(0.25, 0.1, 0.25, 1) ${reduced ? 0 : delayMs}ms`,
+    };
   return { opacity: 0, transition: `opacity ${reduced ? 250 : TEXT_OUT_MS}ms cubic-bezier(0.15, 0.6, 0.3, 1)` };
 };
 
@@ -123,41 +122,44 @@ type SlideLayerProps = {
   ctaTo: number;
 };
 
-/** One live slide layer: reveals itself on mount and dissolves out in place when removed. */
+/** One live slide layer. Reveals on mount and dissolves out when removed. */
 const SlideLayer = ({ slide, animateIn, reduced, ctaFrom, ctaTo }: SlideLayerProps) => {
   const [isPresent, safeToRemove] = usePresence();
-  const [revealed, setRevealed] = useState(!animateIn);
-  const phase: Phase = !isPresent ? "out" : revealed ? "in" : "pre";
+  const [phase, setPhase] = useState<Phase>(animateIn ? "pre" : "in");
 
   useEffect(() => {
     if (isPresent) {
-      // two frames so the hidden state paints before the transition starts
+      // Two frames so the browser paints the hidden state before transitioning.
       let raf2 = 0;
       const raf1 = requestAnimationFrame(() => {
-        raf2 = requestAnimationFrame(() => setRevealed(true));
+        raf2 = requestAnimationFrame(() => setPhase("in"));
       });
       return () => {
         cancelAnimationFrame(raf1);
         cancelAnimationFrame(raf2);
       };
     }
+    setPhase("out");
     const timer = setTimeout(() => safeToRemove?.(), (reduced ? 250 : TEXT_OUT_MS) + 50);
     return () => clearTimeout(timer);
   }, [isPresent, safeToRemove, reduced]);
 
-  // typed length of the verb; types in once the layer is revealed
-  const [typedCount, setTypedCount] = useState(0);
-  const typed = reduced ? slide.verb.length : typedCount;
+  const [typed, setTyped] = useState(reduced ? slide.verb.length : 0);
   const typingDone = typed >= slide.verb.length;
   useEffect(() => {
-    if (phase !== "in" || reduced || typingDone) return;
-    const timer = setTimeout(() => setTypedCount((n) => n + 1), typed === 0 ? TYPE_START_MS : TYPE_CHAR_MS);
+    if (phase !== "in") return;
+    if (reduced) {
+      setTyped(slide.verb.length);
+      return;
+    }
+    if (typingDone) return;
+    const timer = setTimeout(() => setTyped((n) => n + 1), typed === 0 ? TYPE_START_MS : TYPE_CHAR_MS);
     return () => clearTimeout(timer);
-  }, [phase, reduced, typed, typingDone]);
+  }, [phase, reduced, typed, typingDone, slide.verb.length]);
 
   const leaving = phase === "out";
-  const text = fadeStyle(phase, reduced);
-  // shapes shared by every slide swap instantly, so they read as one constant element
+  const text = (delayMs = 0) => fadeStyle(phase, reduced, delayMs);
+  // Shapes shared by every slide swap instantly so they read as one constant element.
   const constant: CSSProperties = { opacity: leaving ? 0 : 1 };
   const morphWidth = animateIn && !reduced && ctaFrom > 0 && ctaTo > 0;
 
@@ -177,7 +179,11 @@ const SlideLayer = ({ slide, animateIn, reduced, ctaFrom, ctaTo }: SlideLayerPro
             aria-hidden
             className="relative inline-block text-white"
             animate={reduced || !typingDone ? { opacity: 1 } : { opacity: [1, 1, 0, 0] }}
-            transition={reduced || !typingDone ? { duration: 0 } : { duration: 1, times: [0, 0.5, 0.5, 1], repeat: Infinity }}
+            transition={
+              reduced || !typingDone
+                ? { duration: 0 }
+                : { duration: 1, times: [0, 0.5, 0.5, 1], repeat: Infinity }
+            }
           >
             _
           </motion.span>
@@ -187,7 +193,7 @@ const SlideLayer = ({ slide, animateIn, reduced, ctaFrom, ctaTo }: SlideLayerPro
         </span>
       </span>
 
-      <h1 id={leaving ? undefined : "hero-heading"} className={cx(titleClass, "text-white")} style={text}>
+      <h1 id={leaving ? undefined : "hero-heading"} className={cx(titleClass, "text-white")} style={text()}>
         {slide.titleLines.map((line) => (
           <span key={line} className="block whitespace-nowrap">
             <TitleLine text={line} accent={slide.accent} />
@@ -195,7 +201,7 @@ const SlideLayer = ({ slide, animateIn, reduced, ctaFrom, ctaTo }: SlideLayerPro
         ))}
       </h1>
 
-      <p className={cx(descClass, "text-white/85")} style={text}>
+      <p className={cx(descClass, "text-white/85")} style={text()}>
         {slide.description}
       </p>
 
@@ -209,10 +215,10 @@ const SlideLayer = ({ slide, animateIn, reduced, ctaFrom, ctaTo }: SlideLayerPro
           <Link href={slide.cta.href} className={cx(ctaClass, morphWidth && "w-full")} tabIndex={leaving ? -1 : undefined}>
             {/* pill at z-0, text at z-1, so the incoming pill never covers the outgoing label */}
             <span
-              className="absolute inset-0 z-0 rounded-lg bg-[linear-gradient(90deg,#01c2fd_0%,#0088fc_50%,#0136e9_100%)] shadow-[0_8px_28px_-8px_rgba(0,136,252,0.95),inset_0_1px_0_rgba(255,255,255,0.25)] transition group-hover:brightness-110"
+              className="absolute inset-0 z-0 rounded-lg bg-[linear-gradient(90deg,#01c2fd_0%,#0088fc_50%,#0136e9_100%)] transition group-hover:brightness-110"
               style={constant}
             />
-            <span className="relative z-[1] min-w-0 flex-1 overflow-hidden whitespace-nowrap text-left" style={text}>
+            <span className="relative z-[1] min-w-0 flex-1 overflow-hidden whitespace-nowrap text-left" style={text()}>
               {slide.cta.label}
             </span>
             <span
@@ -235,7 +241,7 @@ export function HeroSection() {
 
   const [active, setActive] = useState(0);
   const [prev, setPrev] = useState(0);
-  // the first slide renders fully visible (SSR / LCP); later slides dissolve in
+  // First slide is visible for SSR / LCP; later slides crossfade in via `animateIn`.
   const [hasSwitched, setHasSwitched] = useState(false);
   const [inView, setInView] = useState(true);
   const [pageVisible, setPageVisible] = useState(true);
@@ -259,13 +265,12 @@ export function HeroSection() {
     setActive((index + HERO_SLIDES.length) % HERO_SLIDES.length);
   }, []);
 
-  // natural CTA widths from the invisible sizers (ResizeObserver fires once on observe)
   const ctaSizerRefs = useRef<(HTMLSpanElement | null)[]>([]);
   const [ctaWidths, setCtaWidths] = useState<number[]>([]);
   useEffect(() => {
-    const observer = new ResizeObserver(() =>
-      setCtaWidths(ctaSizerRefs.current.map((el) => el?.offsetWidth ?? 0)),
-    );
+    const measure = () => setCtaWidths(ctaSizerRefs.current.map((el) => el?.offsetWidth ?? 0));
+    measure();
+    const observer = new ResizeObserver(measure);
     ctaSizerRefs.current.forEach((el) => el && observer.observe(el));
     return () => observer.disconnect();
   }, []);

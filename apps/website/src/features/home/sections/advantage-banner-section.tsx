@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Reveal } from "@/components/design-system/reveal";
 import { ADVANTAGE_COPY, WHY_CHOOSE, WHY_COPY } from "../data/homepage-content";
 import taxShieldBanner from "../../../../public/images/Tax-Shield-Banner.png";
 
@@ -70,15 +69,13 @@ export function AdvantageBannerSection() {
       <div className="relative overflow-hidden bg-[linear-gradient(120deg,#070a3f_0%,#0b0d56_45%,#101a7a_100%)] pb-32 pt-16 lg:pb-40 lg:pt-20">
         <HexNetwork />
         <div className={`${ADVANTAGE_INSET} relative grid items-center gap-10 lg:grid-cols-[1fr_minmax(0,0.8fr)_1fr] lg:gap-8`}>
-          <Reveal>
-            <ul className="space-y-8">
-              {left.map((item, i) => (
-                <Point key={item.title} n={i + 1} item={item} />
-              ))}
-            </ul>
-          </Reveal>
+          <ul className="space-y-8">
+            {left.map((item, i) => (
+              <Point key={item.title} n={i + 1} item={item} />
+            ))}
+          </ul>
 
-          <Reveal delay={0.06} className="order-first text-center lg:order-none">
+          <div className="order-first text-center lg:order-none">
             <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.2em] text-[#5fd4ff]">
               {ADVANTAGE_COPY.eyebrow}
             </p>
@@ -89,22 +86,19 @@ export function AdvantageBannerSection() {
               {WHY_COPY.eyebrow}
             </h2>
             <p className="mx-auto mt-5 max-w-xs text-sm leading-relaxed text-white/75">{WHY_COPY.intro}</p>
-          </Reveal>
+          </div>
 
-          <Reveal delay={0.12}>
-            <ul className="space-y-8">
-              {right.map((item, i) => (
-                <Point key={item.title} n={i + 4} item={item} />
-              ))}
-            </ul>
-          </Reveal>
+          <ul className="space-y-8">
+            {right.map((item, i) => (
+              <Point key={item.title} n={i + 4} item={item} />
+            ))}
+          </ul>
         </div>
       </div>
 
       {/* white CTA card overlapping the band */}
       <div className={`${ADVANTAGE_INSET} relative -mt-24 lg:-mt-24`}>
-        <Reveal>
-          <div className="relative w-full overflow-hidden rounded-[2rem] bg-white leading-none shadow-[0_28px_80px_-40px_rgba(11,13,86,0.38)] ring-1 ring-ax-border/70 md:rounded-[2.5rem]">
+        <div className="relative w-full overflow-hidden rounded-[2rem] bg-white leading-none shadow-[0_28px_80px_-40px_rgba(11,13,86,0.38)] ring-1 ring-ax-border/70 md:rounded-[2.5rem]">
             <Image
               src={taxShieldBanner}
               alt=""
@@ -145,8 +139,7 @@ export function AdvantageBannerSection() {
                 </Link>
               </div>
             </div>
-          </div>
-        </Reveal>
+        </div>
       </div>
     </section>
   );

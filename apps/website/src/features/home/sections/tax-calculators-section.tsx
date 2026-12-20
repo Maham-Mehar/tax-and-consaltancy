@@ -1,5 +1,4 @@
 import Link from "next/link";
-import { Reveal } from "@/components/design-system/reveal";
 import { TaxCalculatorIcon } from "../components/tax-calculator-icon";
 import { TAX_CALCULATORS, TAX_CALCULATORS_COPY } from "../data/homepage-content";
 
@@ -35,17 +34,14 @@ export function TaxCalculatorsSection() {
 
       <div className={`${PAGE_GUTTER} relative py-9 md:py-10 lg:py-9`}>
         <div className="max-w-2xl">
-          <Reveal>
-            <h2
-              id="tax-calculators-heading"
-              className="font-display text-[44px] font-semibold leading-tight text-white"
-            >
-              {TAX_CALCULATORS_COPY.h2}
-            </h2>
-          </Reveal>
+          <h2
+            id="tax-calculators-heading"
+            className="font-display text-[44px] font-semibold leading-tight text-white"
+          >
+            {TAX_CALCULATORS_COPY.h2}
+          </h2>
 
-          <Reveal delay={0.05}>
-            <div className="relative mt-5 sm:mt-6">
+          <div className="relative mt-5 sm:mt-6">
               <CalculatorGridDividers />
               <ul className="relative grid grid-cols-2 gap-x-4 gap-y-5 sm:gap-x-8 sm:gap-y-6">
                 {TAX_CALCULATORS.map((item) => (
@@ -67,8 +63,7 @@ export function TaxCalculatorsSection() {
                   </li>
                 ))}
               </ul>
-            </div>
-          </Reveal>
+          </div>
         </div>
       </div>
     </section>

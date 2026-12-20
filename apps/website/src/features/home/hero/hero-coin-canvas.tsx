@@ -36,7 +36,11 @@ export function HeroCoinCanvas({ variant = "fullBleed" }: HeroCoinCanvasProps) {
       ? "pointer-events-none absolute inset-0 h-full w-full"
       : "relative h-full min-h-[320px] w-full lg:min-h-full";
 
-  if (webgl === null || !webgl) {
+  if (webgl === null) {
+    return null;
+  }
+
+  if (!webgl) {
     return (
       <div className={shellClass} aria-hidden>
         <HeroCoinFallback reducedMotion={Boolean(reduced)} variant={variant} />

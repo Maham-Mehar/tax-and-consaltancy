@@ -1,6 +1,5 @@
 import Image from "next/image";
 import Link from "next/link";
-import { Reveal } from "@/components/design-system/reveal";
 import { ServiceIcon } from "../components/service-icon";
 import { HERO_COPY, HOMEPAGE_SERVICES, SERVICES_SECTION_COPY } from "../data/homepage-content";
 
@@ -45,7 +44,7 @@ export function ServicesOverviewSection() {
       aria-labelledby="services-heading"
     >
       <div className={PAGE_GUTTER}>
-        <Reveal className="max-w-3xl text-left">
+        <div className="max-w-3xl text-left">
           <p className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#0088fc] sm:text-[0.8125rem]">
             Our Services
           </p>
@@ -58,19 +57,17 @@ export function ServicesOverviewSection() {
           <p className="mt-5 max-w-2xl text-lg leading-relaxed text-ax-text-muted">
             {SERVICES_SECTION_COPY.intro}
           </p>
-        </Reveal>
+        </div>
 
         <div className="mt-12 grid gap-x-10 lg:mt-2 lg:grid-cols-[1fr_minmax(0,0.95fr)_1fr] lg:items-center max-w-7xl mx-auto">
-          <Reveal>
-            <ul>
+          <ul>
               {left.map((s, i) => (
                 <ServiceItem key={s.id} service={s} last={i === left.length - 1} />
               ))}
-            </ul>
-          </Reveal>
+          </ul>
 
           {/* centre visual */}
-          <Reveal delay={0.08} className="order-first mb-10 lg:order-none lg:mb-0">
+          <div className="order-first mb-10 lg:order-none lg:mb-0">
             <div className="relative mx-auto aspect-[4/5] w-full max-w-sm lg:max-w-none">
               <div
                 className="absolute -inset-4 rounded-[32px] bg-[linear-gradient(160deg,#01c2fd33,#0136e933)] blur-2xl"
@@ -90,15 +87,13 @@ export function ServicesOverviewSection() {
                 </p>
               </div>
             </div>
-          </Reveal>
+          </div>
 
-          <Reveal delay={0.12}>
-            <ul>
-              {right.map((s, i) => (
-                <ServiceItem key={s.id} service={s} last={i === right.length - 1} />
-              ))}
-            </ul>
-          </Reveal>
+          <ul>
+            {right.map((s, i) => (
+              <ServiceItem key={s.id} service={s} last={i === right.length - 1} />
+            ))}
+          </ul>
         </div>
       </div>
     </section>

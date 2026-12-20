@@ -1,12 +1,10 @@
 import Image from "next/image";
-import Link from "next/link";
 import type { ReactNode } from "react";
-import { Reveal } from "@/components/design-system/reveal";
+import { SecondaryArrowLink } from "@/components/design-system/buttons";
 import { PROCESS_COPY, PROCESS_STEPS } from "../data/homepage-content";
 
 const PAGE_GUTTER = "mx-4 sm:mx-8 lg:mx-18";
 
-const BRAND_GRADIENT = "bg-[linear-gradient(135deg,#01c2fd_0%,#0088fc_50%,#0136e9_100%)]";
 const SECTION_GRADIENT =
   "bg-[linear-gradient(155deg,#01c2fd_0%,#0088fc_38%,#0164f0_68%,#0136e9_100%)]";
 
@@ -27,7 +25,7 @@ function StepCard({
   const [num, name] = step.title.split(" — ");
 
   return (
-    <Reveal delay={index * 0.05} className={`h-full ${className}`}>
+    <div className={`h-full ${className}`}>
       <article
         className="relative z-[1] flex h-full min-h-[300px] flex-col p-8 text-white md:p-10"
       >
@@ -51,7 +49,7 @@ function StepCard({
         <h3 className="mt-auto pt-10 font-display text-2xl font-semibold md:text-[1.7rem]">{name}</h3>
         <p className="mt-4 text-[1rem] leading-relaxed text-white/90">{step.description}</p>
       </article>
-    </Reveal>
+    </div>
   );
 }
 
@@ -67,7 +65,7 @@ function Photo({
   alt?: string;
 }) {
   return (
-    <Reveal className={`h-full ${className}`}>
+    <div className={`h-full ${className}`}>
       <div className="flex h-full min-h-[240px] flex-col overflow-hidden rounded-none rounded-tr-[32px] bg-white px-4 pt-4 shadow-[0_22px_50px_-28px_rgba(16,43,70,0.12)] sm:min-h-[260px] md:px-6 md:pt-6">
         <div className="relative min-h-[200px] flex-1 overflow-hidden rounded-tr-[32px] sm:min-h-[220px]">
           <Image
@@ -80,7 +78,7 @@ function Photo({
           />
         </div>
       </div>
-    </Reveal>
+    </div>
   );
 }
 
@@ -93,7 +91,7 @@ export function ProcessSection() {
     >
       <div className={PAGE_GUTTER}>
         <div className={`relative grid gap-x-2 lg:grid-cols-3 ${SECTION_GRADIENT}`}>
-          <Reveal className="flex flex-col justify-center lg:col-span-2 lg:col-start-2 lg:row-start-1">
+          <div className="flex flex-col justify-center lg:col-span-2 lg:col-start-2 lg:row-start-1">
             <div className="flex h-full min-h-[200px] flex-col justify-center rounded-none rounded-bl-[32px] bg-white p-8 shadow-[0_22px_50px_-28px_rgba(16,43,70,0.12)] md:p-10 lg:pl-10">
               <p className="text-lg font-medium text-[#0088fc]">How It Works</p>
               <h2
@@ -103,7 +101,7 @@ export function ProcessSection() {
                 {PROCESS_COPY.h2}
               </h2>
             </div>
-          </Reveal>
+          </div>
 
           <StepCard index={0} className="lg:col-start-1 lg:row-start-1" />
 
@@ -114,29 +112,16 @@ export function ProcessSection() {
           />
           <StepCard index={1} className="lg:col-start-2 lg:row-start-2" />
 
-          <Reveal className="flex flex-col justify-center lg:col-start-3 lg:row-start-2">
+          <div className="flex flex-col justify-center lg:col-start-3 lg:row-start-2">
             <div className="flex h-full flex-col justify-center rounded-none rounded-bl-[32px] bg-white p-8 shadow-[0_22px_50px_-28px_rgba(16,43,70,0.12)] md:p-10 lg:pl-4">
             <p className="text-lg leading-relaxed text-ax-text-muted">{PROCESS_COPY.intro}</p>
             <div className="mt-8">
-              <Link
-                href="/#contact"
-                className={`group inline-flex items-center gap-3 rounded-lg ${BRAND_GRADIENT} py-4 pe-5 ps-7 text-[0.95rem] font-semibold text-white shadow-[0_8px_22px_-8px_rgba(0,136,252,0.7)] transition hover:brightness-110`}
-              >
+              <SecondaryArrowLink href="/#contact" className="py-3.5 pe-2.5 ps-6 text-[0.95rem]">
                 {PROCESS_COPY.cta}
-                <svg
-                  viewBox="0 0 16 16"
-                  className="h-5 w-5 shrink-0 transition group-hover:rotate-45"
-                  fill="none"
-                  stroke="currentColor"
-                  strokeWidth={1.8}
-                  aria-hidden
-                >
-                  <path d="M4.5 11.5l7-7M6 4.5h5.5V10" strokeLinecap="round" strokeLinejoin="round" />
-                </svg>
-              </Link>
+              </SecondaryArrowLink>
             </div>
             </div>
-          </Reveal>
+          </div>
 
           <Photo
             src="/images/accutax-hero-desk.jpg"

@@ -203,36 +203,40 @@ export const TOOLS_COPY = {
   intro:
     "Find useful resources for taxpayer checks, tax filings and company registration. If you are unsure which process applies, Accutax can help you understand your next step.",
   note: "These links open official government websites. Accutax is an independent service provider.",
+  exploreCta: "Explore Portals",
 } as const;
 
+/** Official portal cards — building imagery for the tools section grid. */
 export const TOOL_RESOURCES = [
   {
-    title: "Check Your ATL Status",
-    description:
-      "Access FBR's official guidance to check your income tax Active Taxpayer List status.",
-    cta: "Check ATL Status",
-    href: "https://fbr.gov.pk/categ/active-taxpayer-list-income-tax/51147/30859/71169",
-  },
-  {
-    title: "FBR IRIS",
+    id: "fbr-iris",
+    titleLines: ["FBR IRIS", "Service"] as const,
     description:
       "Access the official portal for income tax registration, return filing and taxpayer verification options.",
     cta: "Open FBR IRIS",
     href: "https://iris.fbr.gov.pk/",
+    image: "/images/tools-portal-fbr.jpg",
+    imagePosition: "72% center",
   },
   {
-    title: "SECP Company Services",
+    id: "secp",
+    titleLines: ["SECP Company", "Services"] as const,
     description:
       "Open SECP's official portal for company incorporation and relevant corporate filings.",
     cta: "Open SECP eZfile",
     href: "https://leap.secp.gov.pk/",
+    image: "/images/tools-portal-secp.jpg",
+    imagePosition: "78% center",
   },
   {
-    title: "Punjab Services Tax Portal",
+    id: "pra",
+    titleLines: ["Punjab Services", "Tax Portal"] as const,
     description:
       "Access PRA's official portal for relevant Punjab services tax registration, returns and verification services.",
     cta: "Open PRA Portal",
     href: "https://e.pra.punjab.gov.pk/public/txplogin.xhtml",
+    image: "/images/tools-portal-pra.jpg",
+    imagePosition: "70% center",
   },
 ] as const;
 
