@@ -241,6 +241,7 @@ export const TOOL_RESOURCES = [
 ] as const;
 
 export const FAQ_COPY = {
+  eyebrow: "FAQ",
   h2: "Your Questions, Answered",
 } as const;
 
@@ -278,11 +279,15 @@ export const FAQ_ITEMS = [
 ] as const;
 
 export const CONTACT_COPY = {
+  eyebrow: "Contact",
   h2: "Let's Make Your Next Business Step Clearer",
   body: "Need help with a tax return, business registration or ongoing accounting? Tell us what you are working on, and we will help you identify the support you need.",
-  primaryCta: "Book a Consultation",
-  secondaryCta: "Send an Enquiry",
-  submit: "Send My Enquiry",
+  highlights: [
+    "We reply with a clear scope and practical next steps.",
+    "Fees are agreed upfront; government and tax payments are quoted separately.",
+    "Returns, NTN, bookkeeping and company setup — tell us what you need.",
+  ] as const,
+  submit: "Send Enquiry",
   helper:
     "Please describe your enquiry without including passwords, identification numbers or bank details.",
   success:
@@ -299,12 +304,27 @@ export const CONTACT_SERVICE_OPTIONS = [
 ] as const;
 
 export const FOOTER_COPY = {
+  tagline: "TAX · CONSULT · GROW",
   brandDescription:
-    "Accutax provides tax, accounting and business consultancy support for business owners, SMEs and freelancers in Pakistan. Clear guidance. Organised records. Practical next steps.",
+    "Your trusted partner for tax, compliance and business advisory services in Pakistan.",
   quickLinks: ["About", "Services", "How We Work", "Tools & Resources", "Contact"] as const,
-  policyLinks: ["Privacy Policy", "Terms of Service"] as const,
-  phone: "[Business Phone]",
-  email: "[Business Email]",
-  address: "[Actual Office Address or Confirmed Service Area]",
-  copyright: "© 2026 Accutax. All rights reserved.",
+  policyLinks: [
+    { label: "Privacy Policy", href: "#" },
+    { label: "Terms of Service", href: "#" },
+  ] as const,
+  phone: "+92 300 1234567",
+  email: "info@accutax.pk",
+  address: "123 Business Avenue, Islamabad, Pakistan",
+  newsletterTitle: "Stay Updated",
+  newsletterIntro: "Get the latest tax tips and business insights.",
+  newsletterPlaceholder: "Your Email Address",
+  trustedLabel: "TRUSTED & SECURE",
+  copyright: "© 2026 AccuTax. All rights reserved.",
 } as const;
+
+export const FOOTER_SOCIAL = [
+  { id: "linkedin", label: "LinkedIn", href: "#" },
+  { id: "x", label: "X (Twitter)", href: "#" },
+  { id: "facebook", label: "Facebook", href: "#" },
+  { id: "youtube", label: "YouTube", href: "#" },
+] as const;

@@ -94,6 +94,31 @@ function GradientArrowIconBox() {
   );
 }
 
+/** Gradient pill + white arrow chip — for forms. */
+export function GradientArrowButton({
+  children,
+  className = "",
+  disabled,
+  type = "submit",
+}: {
+  children: ReactNode;
+  className?: string;
+  disabled?: boolean;
+  type?: "submit" | "button";
+}) {
+  return (
+    <button
+      type={type}
+      disabled={disabled}
+      className={`${gradientArrowLinkBase} disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:brightness-100 ${className}`.trim()}
+    >
+      <span className="absolute inset-0 rounded-lg bg-[linear-gradient(90deg,#01c2fd_0%,#0088fc_50%,#0136e9_100%)]" />
+      <span className="relative">{children}</span>
+      <GradientArrowIconBox />
+    </button>
+  );
+}
+
 /** Gradient pill + white arrow chip (Explore Portals style). */
 export function GradientArrowLink({
   href,
