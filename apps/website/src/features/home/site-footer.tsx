@@ -1,17 +1,19 @@
 import Image from "next/image";
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { FaPhoneAlt } from "react-icons/fa";
 import { FOOTER_COPY, FOOTER_SOCIAL } from "./data/homepage-content";
+import { FooterCopyrightBar } from "./footer-copyright-bar";
 import { FooterNewsletter } from "./footer-newsletter";
 
 const PAGE_GUTTER = "mx-4 sm:mx-8 lg:mx-18";
 
 const QUICK_HREF: Record<(typeof FOOTER_COPY.quickLinks)[number], string> = {
-  About: "/#about",
-  Services: "/#services",
+  About: "/about",
+  Services: "/services",
   "How We Work": "/#how-we-work",
   "Tools & Resources": "/#tools",
-  Contact: "/#contact",
+  "Book a Consultation": "/book-a-consultation",
 };
 
 function SectionHeading({ children }: { children: string }) {
@@ -27,7 +29,7 @@ function SectionHeading({ children }: { children: string }) {
 }
 
 function SocialIcon({ id }: { id: (typeof FOOTER_SOCIAL)[number]["id"] }) {
-  const cls = "h-4 w-4";
+  const cls = "h-[1.5rem] w-[1.5rem] shrink-0";
   switch (id) {
     case "linkedin":
       return (
@@ -58,22 +60,25 @@ function SocialIcon({ id }: { id: (typeof FOOTER_SOCIAL)[number]["id"] }) {
   }
 }
 
-function ContactIconChip({ children }: { children: ReactNode }) {
+function ContactIcon({ children }: { children: ReactNode }) {
   return (
-    <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-[#eaf4fb] text-ax-navy shadow-[inset_0_0_0_1px_rgba(255,255,255,0.65)]">
+    <span className="inline-flex shrink-0 items-center justify-center text-ax-navy" aria-hidden>
       {children}
     </span>
   );
 }
 
+const CONTACT_ICON_CLS = "h-[1.4rem] w-[1.4rem]";
+const PHONE_ICON_CLS = "h-[0.95rem] w-[0.95rem] shrink-0";
+
 export function SiteFooter() {
   return (
-    <footer className="border-t border-[#e5ecf2] bg-white">
-      <div className="pb-8 pt-14 sm:pt-16 lg:pb-10 lg:pt-[3.25rem]">
+    <footer className="relative overflow-x-hidden bg-[#f2f8fc]">
+      <div className="relative z-10 pb-6 pt-14 sm:pt-16 lg:pb-8 lg:pt-[3.25rem]">
         <div className={PAGE_GUTTER}>
           <div className="grid items-start gap-y-10 gap-x-8 sm:grid-cols-2 lg:grid-cols-[minmax(0,1.24fr)_minmax(0,0.78fr)_minmax(0,0.7fr)_minmax(0,1.22fr)] lg:gap-x-6 xl:gap-x-8">
             <div className="sm:col-span-2 lg:col-span-1">
-              <Link href="/" className="inline-block">
+              <Link href="/" className="-mt-3 inline-block sm:-mt-4 lg:-mt-5">
                 <span className="block h-14 overflow-hidden sm:h-16">
                   <Image
                     src="/accutax-logo-dark.png"
@@ -107,12 +112,12 @@ export function SiteFooter() {
             <div className="self-start">
               <div className="h-fit w-full lg:border-x lg:border-[#d9e9f2] lg:px-5 xl:px-6">
                 <SectionHeading>Quick Links</SectionHeading>
-                <nav className="mt-4 flex flex-col gap-1" aria-label="Footer">
+                <nav className="mt-4 flex flex-col gap-0" aria-label="Footer">
                   {FOOTER_COPY.quickLinks.map((label) => (
                     <Link
                       key={label}
                       href={QUICK_HREF[label]}
-                      className="group flex items-center justify-between gap-2 py-2 text-sm font-medium text-ax-navy/85 transition hover:text-ax-navy"
+                      className="group flex items-center justify-between gap-2 py-1.3 text-sm font-medium text-ax-navy/85 transition hover:text-ax-navy"
                     >
                       <span>{label}</span>
                       <span
@@ -129,68 +134,47 @@ export function SiteFooter() {
               </div>
             </div>
 
-            <div>
+            <div className="lg:border-l lg:border-[#d9e9f2] lg:pl-5 xl:pl-6">
               <SectionHeading>Contact</SectionHeading>
               <ul className="mt-4 space-y-4 text-sm font-medium leading-snug text-ax-navy/85">
-                <li className="flex items-center gap-3">
-                  <ContactIconChip>
-                    <svg viewBox="0 0 20 20" className="h-[1.15rem] w-[1.15rem]" fill="currentColor" aria-hidden>
-                      <path d="M6.8 3.5h6.4c.7 0 1.3.6 1.3 1.3v10.4c0 .7-.6 1.3-1.3 1.3H6.8c-.7 0-1.3-.6-1.3-1.3V4.8c0-.7.6-1.3 1.3-1.3Zm2.2 12.1h2.5c.3 0 .5-.2.5-.5s-.2-.5-.5-.5H9c-.3 0-.5.2-.5.5s.2.5.5.5Z" />
-                    </svg>
-                  </ContactIconChip>
+                <li className="flex items-center gap-1.5">
+                  <ContactIcon>
+                    <FaPhoneAlt className={PHONE_ICON_CLS} aria-hidden />
+                  </ContactIcon>
                   <a href={`tel:${FOOTER_COPY.phone.replace(/\s/g, "")}`} className="text-ax-navy/85 hover:text-ax-navy">
                     {FOOTER_COPY.phone}
                   </a>
                 </li>
-                <li className="flex items-center gap-3">
-                  <ContactIconChip>
-                    <svg viewBox="0 0 20 20" className="h-[1.15rem] w-[1.15rem]" fill="none" stroke="currentColor" strokeWidth={1.65} aria-hidden>
+                <li className="flex items-center gap-1.5">
+                  <ContactIcon>
+                    <svg viewBox="0 0 20 20" className={CONTACT_ICON_CLS} fill="none" stroke="currentColor" strokeWidth={1.65}>
                       <path d="M3.5 6.5 10 11l6.5-4.5M4 15h12a1.5 1.5 0 0 0 1.5-1.5V6.5A1.5 1.5 0 0 0 16 5H4a1.5 1.5 0 0 0-1.5 1.5v7A1.5 1.5 0 0 0 4 15Z" strokeLinecap="round" strokeLinejoin="round" />
                     </svg>
-                  </ContactIconChip>
+                  </ContactIcon>
                   <a href={`mailto:${FOOTER_COPY.email}`} className="text-ax-navy/85 hover:text-ax-navy">
                     {FOOTER_COPY.email}
                   </a>
                 </li>
-                <li className="flex items-start gap-3">
-                  <ContactIconChip>
-                    <svg viewBox="0 0 20 20" className="h-[1.15rem] w-[1.15rem]" fill="none" stroke="currentColor" strokeWidth={1.65} aria-hidden>
+                <li className="flex items-start gap-1.5">
+                  <ContactIcon>
+                    <svg viewBox="0 0 20 20" className={CONTACT_ICON_CLS} fill="none" stroke="currentColor" strokeWidth={1.65}>
                       <path d="M10 17s5-3.8 5-8.5a5 5 0 1 0-10 0c0 4.7 5 8.5 5 8.5Z" strokeLinecap="round" strokeLinejoin="round" />
                       <circle cx="10" cy="8.5" r="1.5" />
                     </svg>
-                  </ContactIconChip>
-                  <span className="max-w-[13.5rem] pt-1.5 leading-[1.55] lg:max-w-none">{FOOTER_COPY.address}</span>
+                  </ContactIcon>
+                  <span className="max-w-[13.5rem] leading-[1.55] lg:max-w-none">{FOOTER_COPY.address}</span>
                 </li>
               </ul>
             </div>
 
-            <div className="sm:col-span-2 lg:col-span-1">
+            <div className="h-fit self-start sm:col-span-2 lg:col-span-1">
               <FooterNewsletter />
             </div>
           </div>
         </div>
       </div>
 
-      <div className="bg-ax-navy text-white">
-        <div
-          className={`${PAGE_GUTTER} grid grid-cols-1 items-center gap-3 py-3.5 text-[0.6875rem] sm:text-xs lg:grid-cols-[1fr_auto_1fr] lg:gap-4`}
-        >
-          <p className="text-center font-normal text-white/78 lg:text-left">{FOOTER_COPY.copyright}</p>
-          <div className="flex items-center justify-center gap-6 lg:gap-8">
-            {FOOTER_COPY.policyLinks.map((item) => (
-              <Link key={item.label} href={item.href} className="font-medium text-white/78 transition hover:text-white">
-                {item.label}
-              </Link>
-            ))}
-          </div>
-          <span className="inline-flex items-center justify-center gap-2 justify-self-center rounded-md border border-white/12 bg-[#0a285e]/80 px-2.5 py-1.5 text-[0.6rem] font-bold tracking-[0.14em] text-white lg:justify-self-end">
-            <svg viewBox="0 0 16 16" className="h-4 w-4 shrink-0 text-[#34d399]" fill="currentColor" aria-hidden>
-              <path d="M8 1.4 2.4 3.4v4.7c0 3.2 2.4 6.1 5.6 7.1 3.2-1 5.6-3.9 5.6-7.1V3.4L8 1.4Zm-.9 7.5-1.8-1.8 1-1 .8.8 2.4-2.4 1 1-3.4 3.4Z" />
-            </svg>
-            {FOOTER_COPY.trustedLabel}
-          </span>
-        </div>
-      </div>
+      <FooterCopyrightBar />
     </footer>
   );
 }

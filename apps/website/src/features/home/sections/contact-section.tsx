@@ -7,7 +7,7 @@ const PAGE_GUTTER = "mx-4 sm:mx-8 lg:mx-18";
 export function ContactSection() {
   return (
     <section
-      id="contact"
+      id="book-a-consultation"
       className="relative scroll-mt-24 overflow-hidden border-t border-ax-border/60 bg-[linear-gradient(165deg,#f7fafd_0%,#ffffff_42%,#f3f8fc_100%)] py-14 lg:py-20"
       aria-labelledby="contact-heading"
     >

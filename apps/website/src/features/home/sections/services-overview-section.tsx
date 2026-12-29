@@ -10,7 +10,7 @@ type Service = (typeof HOMEPAGE_SERVICES)[number];
 function serviceHref(service: Service) {
   if (service.href.startsWith("/services")) return service.href;
   const q = encodeURIComponent(service.contactService);
-  return `/?service=${q}#contact`;
+  return `/book-a-consultation?service=${q}`;
 }
 
 /** Centred service block: icon, title, description, link; a divider under each except the last. */

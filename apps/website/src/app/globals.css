@@ -12,9 +12,11 @@
   --ax-border: rgba(15, 29, 51, 0.1);
   --ax-gold: #c9963a;
   --ax-navy: #102b46;
+  --ax-brand-deep: #001732;
 }
 
 @theme inline {
+  --spacing-1.3: 0.325rem;
   --spacing-18: 4.5rem;
   --color-ax-bg: var(--ax-bg);
   --color-ax-bg-secondary: var(--ax-bg-secondary);
@@ -27,6 +29,7 @@
   --color-ax-border: var(--ax-border);
   --color-ax-gold: var(--ax-gold);
   --color-ax-navy: var(--ax-navy);
+  --color-ax-brand-deep: var(--ax-brand-deep);
   --font-sans: var(--font-jakarta);
   --font-display: var(--font-sora);
 }

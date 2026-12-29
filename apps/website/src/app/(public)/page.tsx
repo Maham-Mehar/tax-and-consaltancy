@@ -4,7 +4,6 @@ import { SiteFooter } from "@/features/home/site-footer";
 import { SiteHeader } from "@/features/home/site-header";
 import { AboutSection } from "@/features/home/sections/about-section";
 import { AdvantageBannerSection } from "@/features/home/sections/advantage-banner-section";
-import { ContactSection } from "@/features/home/sections/contact-section";
 import { FaqSection } from "@/features/home/sections/faq-section";
 import { ProcessSection } from "@/features/home/sections/process-section";
 import { ServicesOverviewSection } from "@/features/home/sections/services-overview-section";
@@ -36,7 +35,6 @@ export default function HomePage() {
         <AdvantageBannerSection />
         <ToolsResourcesSection />
         <FaqSection />
-        <ContactSection />
       </main>
       <SiteFooter />
     </>

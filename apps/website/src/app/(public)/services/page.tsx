@@ -1,13 +1,17 @@
-import { MarketingPage } from "@/components/layouts/marketing-page";
+import type { Metadata } from "next";
 import { MarketingShell } from "@/components/layouts/marketing-shell";
-import { ServiceList } from "@/features/service-catalog/service-list";
+import { ServicesPage } from "@/features/services/services-page";
 
-export default function ServicesPage() {
+export const metadata: Metadata = {
+  title: "Services | AccuTax",
+  description:
+    "Tax filing, NTN and business registration, accounting, SECP setup and compliance advisory for business owners in Pakistan.",
+};
+
+export default function ServicesRoutePage() {
   return (
     <MarketingShell>
-      <MarketingPage title="Services">
-        <ServiceList />
-      </MarketingPage>
+      <ServicesPage />
     </MarketingShell>
   );
 }

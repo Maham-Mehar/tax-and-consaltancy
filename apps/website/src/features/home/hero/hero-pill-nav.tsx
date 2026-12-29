@@ -8,7 +8,6 @@ const LINKS = [
   { label: "About Us", href: "/#about" },
   { label: "Services", href: "/#services" },
   { label: "How It Works", href: "/#how-we-work" },
-  { label: "Contact", href: "/#contact" },
 ] as const;
 
 export function HeroPillNav() {

@@ -3,7 +3,7 @@ import { ACCUTAX_SERVICE_CATALOG } from "@accutax/types";
 
 export function ServiceList() {
   return (
-    <ul className="mt-10 grid gap-4 sm:grid-cols-2">
+    <ul className="mt-8 grid gap-4 sm:mt-10 sm:grid-cols-2 lg:gap-5">
       {ACCUTAX_SERVICE_CATALOG.map((service) => (
         <li
           key={service.slug}

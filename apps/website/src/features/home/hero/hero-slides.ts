@@ -27,7 +27,7 @@ export const HERO_SLIDES: readonly HeroSlide[] = [
     titleLines: ["Empowering Your", "Financial Future"],
     accent: "Financial",
     description: HERO_COPY.subheading,
-    cta: { label: "Get Started", href: "/#contact" },
+    cta: { label: "Get Started", href: "/book-a-consultation" },
   },
   {
     ...service("income-tax"),

@@ -41,7 +41,7 @@ export const HOMEPAGE_SERVICES = [
     description:
       "Organise transactions, bank records and expenses with financial reports to track business performance.",
     cta: "Explore Bookkeeping",
-    href: "/#contact",
+    href: "/book-a-consultation",
     contactService: "Accounting & Bookkeeping",
   },
   {
@@ -50,7 +50,7 @@ export const HOMEPAGE_SERVICES = [
     description:
       "Understand sales tax requirements and get professional help with registration and return filing.",
     cta: "Discuss Sales Tax",
-    href: "/#contact",
+    href: "/book-a-consultation",
     contactService: "Sales Tax Support",
   },
   {
@@ -68,7 +68,7 @@ export const HOMEPAGE_SERVICES = [
     description:
       "Get practical support with budgets, cash flow and financial processes to plan your business growth.",
     cta: "Discuss Your Business",
-    href: "/#contact",
+    href: "/book-a-consultation",
     contactService: "Business Consultancy",
   },
 ] as const;
@@ -76,13 +76,32 @@ export const HOMEPAGE_SERVICES = [
 export const ABOUT_COPY = {
   eyebrow: "ABOUT ACCUTAX",
   displayTitle: "About Accutax",
+  titleLead: "Helping You Make Sense of",
+  titleAccent: "Tax and Business Finances",
   h2: "Helping You Make Sense of Tax and Business Finances",
   summary:
     "Accutax supports business owners, SMEs and freelancers in Pakistan with tax, accounting and business setup — organised records, clear next steps, and advice shaped around how you work.",
-  bullets: [
-    "Support matched to your business",
-    "Clear scope and document requirements",
-    "A practical plan for ongoing work",
+  features: [
+    {
+      title: "Trusted Expertise",
+      description:
+        "Professional support for tax, accounting and business setup, with guidance you can follow.",
+    },
+    {
+      title: "Support That Fits",
+      description:
+        "Advice shaped around your business activities, record volume and how you prefer to work.",
+    },
+    {
+      title: "Clear Scope & Documents",
+      description:
+        "Understand what we need from you and what is included before work begins.",
+    },
+    {
+      title: "Practical Next Steps",
+      description:
+        "Organised records and a clear plan for filings, compliance and ongoing accounting.",
+    },
   ] as const,
   factorsH2: "What You Can Expect",
   cta: "Discuss Your Requirements",
@@ -175,25 +194,25 @@ export const TAX_CALCULATORS = [
     id: "income-tax",
     title: "Income Tax Calculator",
     description: "Salary, individual and business income tax estimates.",
-    href: "/#contact",
+    href: "/book-a-consultation",
   },
   {
     id: "sales-tax",
     title: "Sales Tax Calculator",
     description: "Calculate sales tax on goods, services and invoices.",
-    href: "/#contact",
+    href: "/book-a-consultation",
   },
   {
     id: "withholding",
     title: "Withholding Tax Calculator",
     description: "Estimate tax deductions on payments and transactions.",
-    href: "/#contact",
+    href: "/book-a-consultation",
   },
   {
     id: "business-aop",
     title: "Business & AOP Tax Calculator",
     description: "Estimate tax for sole proprietors, AOPs and businesses.",
-    href: "/#contact",
+    href: "/book-a-consultation",
   },
 ] as const;
 
@@ -279,7 +298,7 @@ export const FAQ_ITEMS = [
 ] as const;
 
 export const CONTACT_COPY = {
-  eyebrow: "Contact",
+  eyebrow: "Book a Consultation",
   h2: "Let's Make Your Next Business Step Clearer",
   body: "Need help with a tax return, business registration or ongoing accounting? Tell us what you are working on, and we will help you identify the support you need.",
   highlights: [
@@ -307,7 +326,7 @@ export const FOOTER_COPY = {
   tagline: "TAX · CONSULT · GROW",
   brandDescription:
     "Your trusted partner for tax, compliance and business advisory services in Pakistan.",
-  quickLinks: ["About", "Services", "How We Work", "Tools & Resources", "Contact"] as const,
+  quickLinks: ["About", "Services", "How We Work", "Tools & Resources", "Book a Consultation"] as const,
   policyLinks: [
     { label: "Privacy Policy", href: "#" },
     { label: "Terms of Service", href: "#" },

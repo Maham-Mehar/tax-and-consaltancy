@@ -116,7 +116,7 @@ export function ProcessSection() {
             <div className="flex h-full flex-col justify-center rounded-none rounded-bl-[32px] bg-white p-8 shadow-[0_22px_50px_-28px_rgba(16,43,70,0.12)] md:p-10 lg:pl-4">
             <p className="text-lg leading-relaxed text-ax-text-muted">{PROCESS_COPY.intro}</p>
             <div className="mt-8">
-              <SecondaryArrowLink href="/#contact" className="py-3.5 pe-2.5 ps-6 text-[0.95rem]">
+              <SecondaryArrowLink href="/book-a-consultation" className="py-3.5 pe-2.5 ps-6 text-[0.95rem]">
                 {PROCESS_COPY.cta}
               </SecondaryArrowLink>
             </div>

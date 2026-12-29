@@ -2,6 +2,7 @@
 
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { useState, type Dispatch, type SetStateAction } from "react";
+import { AboutSectionHeader } from "@/features/about/about-section-heading";
 import { FAQ_COPY, FAQ_ITEMS } from "../data/homepage-content";
 
 const PAGE_GUTTER = "mx-4 sm:mx-8 lg:mx-18";
@@ -58,26 +59,19 @@ function FaqColumn({
   );
 }
 
-export function FaqSection() {
+export function FaqSection({ topSpacing = "default" }: { topSpacing?: "default" | "tight" }) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const reduced = useReducedMotion();
+  const topSpacingClass = topSpacing === "tight" ? "mt-8 lg:mt-10" : "mt-12 lg:mt-16";
 
   return (
     <section
       id="faqs"
-      className="scroll-mt-24 mt-12 pb-16 lg:mt-16 lg:pb-20"
+      className={`scroll-mt-24 pb-16 lg:pb-20 ${topSpacingClass}`}
       aria-labelledby="faq-heading"
     >
       <div className={PAGE_GUTTER}>
-        <p className="font-mono text-[11px] font-semibold uppercase tracking-[0.16em] text-ax-accent sm:text-xs">
-          {FAQ_COPY.eyebrow}
-        </p>
-        <h2
-          id="faq-heading"
-          className="mt-4 font-display text-3xl font-semibold tracking-tight text-ax-navy md:text-4xl"
-        >
-          {FAQ_COPY.h2}
-        </h2>
+        <AboutSectionHeader id="faq-heading" eyebrow={FAQ_COPY.eyebrow} title={FAQ_COPY.h2} />
 
         <div className="mt-8 grid items-start gap-x-10 md:grid-cols-2 md:gap-x-12 lg:mt-10">
           <FaqColumn

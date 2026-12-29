@@ -1,6 +1,5 @@
 import Image from "next/image";
-import { SecondaryArrowLink } from "@/components/design-system/buttons";
-import { ABOUT_COPY, HERO_COPY } from "../data/homepage-content";
+import { ABOUT_COPY } from "../data/homepage-content";
 
 const PAGE_GUTTER = "mx-4 sm:mx-8 lg:mx-18";
 
@@ -39,9 +38,23 @@ export function AboutSection() {
   );
 }
 
+function AboutFeatureCheck() {
+  return (
+    <svg viewBox="0 0 12 12" className="h-3 w-3" fill="none" aria-hidden>
+      <path
+        d="M2.5 6l2.5 2.5 4.5-5"
+        stroke="currentColor"
+        strokeWidth={1.8}
+        strokeLinecap="round"
+        strokeLinejoin="round"
+      />
+    </svg>
+  );
+}
+
 function AboutCoverCopy() {
   return (
-    <div className="max-w-md lg:max-w-2xl">
+    <div className="max-w-xl lg:max-w-2xl">
       <p className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#0088fc] sm:text-[0.8125rem]">
         {ABOUT_COPY.eyebrow}
       </p>
@@ -49,35 +62,34 @@ function AboutCoverCopy() {
         id="about-heading"
         className="mt-3 font-display text-[1.75rem] font-bold leading-[1.12] tracking-tight text-ax-navy sm:text-[2rem] lg:mt-4 lg:text-[2.35rem] xl:text-[2.55rem]"
       >
-        <span className="block">Helping You Make Sense of</span>
-        <span className="block">Tax and Business Finances</span>
+        <span className="block">{ABOUT_COPY.titleLead}</span>
+        <span className="block">{ABOUT_COPY.titleAccent}</span>
       </h2>
 
-      <p className="mt-3 max-w-md text-sm font-medium text-[#5a6d85] sm:mt-4 sm:text-base">
-        {HERO_COPY.supportingLine}
-      </p>
-
-      <p className="mt-2.5 max-w-md text-sm leading-relaxed text-ax-text-muted">
+      <p className="mt-5 max-w-lg text-sm leading-relaxed text-[#5a6d85] sm:mt-6 sm:text-[0.9375rem]">
         {ABOUT_COPY.summary}
       </p>
 
-      <ul className="mt-4 max-w-md space-y-2 sm:mt-5">
-        {ABOUT_COPY.bullets.map((item) => (
-          <li key={item} className="flex gap-2.5 text-sm text-ax-navy">
+      <ul className="mt-8 grid gap-6 sm:mt-9 sm:grid-cols-2 sm:gap-x-8 sm:gap-y-7">
+        {ABOUT_COPY.features.map((item) => (
+          <li key={item.title} className="flex gap-3.5">
             <span
-              className="mt-1.5 h-1.5 w-1.5 shrink-0 rounded-full bg-[#0088fc]"
+              className="mt-0.5 inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-[#0088fc]/12 text-[#0088fc]"
               aria-hidden
-            />
-            {item}
+            >
+              <AboutFeatureCheck />
+            </span>
+            <div className="min-w-0">
+              <h3 className="font-display text-[0.9375rem] font-bold leading-snug text-ax-navy sm:text-base">
+                {item.title}
+              </h3>
+              <p className="mt-1.5 text-xs leading-relaxed text-[#5a6d85] sm:text-[0.8125rem]">
+                {item.description}
+              </p>
+            </div>
           </li>
         ))}
       </ul>
-
-      <div className="mt-6 sm:mt-7">
-        <SecondaryArrowLink href="/#contact" className="py-3 pe-2.5 ps-5 text-sm">
-          {ABOUT_COPY.cta}
-        </SecondaryArrowLink>
-      </div>
     </div>
   );
 }

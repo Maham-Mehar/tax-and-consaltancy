@@ -122,7 +122,7 @@ export function AdvantageBannerSection() {
 
               <div className="flex shrink-0 justify-center lg:justify-end">
                 <Link
-                  href="/#contact"
+                  href="/book-a-consultation"
                   className={`group inline-flex items-center gap-2.5 rounded-lg ${BRAND_GRADIENT} py-3 pe-5 ps-6 text-sm font-semibold text-white shadow-[0_8px_22px_-8px_rgba(0,136,252,0.7)] transition hover:brightness-110 sm:text-[0.9375rem]`}
                 >
                   {ADVANTAGE_COPY.ctaCard.cta}

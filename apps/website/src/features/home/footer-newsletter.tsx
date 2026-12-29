@@ -12,7 +12,7 @@ export function FooterNewsletter() {
   }
 
   return (
-    <div className="relative overflow-hidden rounded-2xl border border-white/90 bg-[linear-gradient(152deg,#f8fcff_0%,#eaf5fc_45%,#d9ebf7_100%)] p-6 shadow-[0_20px_50px_-28px_rgba(0,100,185,0.4)]">
+    <div className="relative h-fit w-full overflow-hidden rounded-2xl border border-white/90 bg-[linear-gradient(152deg,#f8fcff_0%,#eaf5fc_45%,#d9ebf7_100%)] px-6 pb-4 pt-5 shadow-[0_20px_50px_-28px_rgba(0,100,185,0.4)]">
       <svg
         className="pointer-events-none absolute right-3 top-4 h-[3.25rem] w-[4.25rem] text-[#2ea8f4]"
         viewBox="0 0 80 56"
@@ -44,11 +44,11 @@ export function FooterNewsletter() {
       </p>
 
       {submitted ? (
-        <p className="mt-5 text-sm font-medium text-[#0088fc]" role="status">
+        <p className="mt-4 text-sm font-medium text-[#0088fc]" role="status">
           Thanks — we&apos;ll be in touch.
         </p>
       ) : (
-        <form onSubmit={onSubmit} className="mt-5">
+        <form onSubmit={onSubmit} className="mt-4">
           <label className="relative block">
             <span className="sr-only">Email for updates</span>
             <span className="pointer-events-none absolute left-3.5 top-1/2 z-10 -translate-y-1/2 text-[#00a0f0]">

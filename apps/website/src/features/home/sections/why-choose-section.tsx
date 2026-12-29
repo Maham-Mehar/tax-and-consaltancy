@@ -34,7 +34,7 @@ export function WhyChooseSection() {
 
         <div className="mt-12 text-center">
           <Link
-            href="/#contact"
+            href="/book-a-consultation"
             className="inline-flex rounded-lg bg-[linear-gradient(90deg,#01c2fd_0%,#0088fc_50%,#0136e9_100%)] px-7 py-3.5 text-sm font-semibold text-white shadow-[0_6px_18px_-6px_rgba(0,136,252,0.6)] transition hover:brightness-110"
           >
             {WHY_COPY.cta}

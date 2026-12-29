@@ -138,6 +138,37 @@ export function GradientArrowLink({
   );
 }
 
+const outlineArrowLinkBase =
+  "group inline-flex w-fit items-center gap-3 rounded-md border-2 border-white bg-transparent py-2.5 pe-3.5 ps-6 text-sm font-bold text-white transition focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white/50 sm:py-3 sm:pe-4 sm:ps-7 sm:text-[0.9375rem]";
+
+function OutlineArrowIconBox() {
+  return (
+    <span className="relative inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-md bg-white text-[#001A41] transition group-hover:rotate-45">
+      <svg viewBox="0 0 16 16" className="h-3.5 w-3.5" fill="none" stroke="currentColor" strokeWidth={2.4} aria-hidden>
+        <path d="M5 11 11 5M6 5h5v5" strokeLinecap="round" strokeLinejoin="round" />
+      </svg>
+    </span>
+  );
+}
+
+/** White outline CTA + rotating arrow chip (dark sections / services banner). */
+export function OutlineArrowLink({
+  href,
+  children,
+  className = "",
+}: {
+  href: string;
+  children: ReactNode;
+  className?: string;
+}) {
+  return (
+    <Link href={href} className={`${outlineArrowLinkBase} ${className}`.trim()}>
+      <span className="relative">{children}</span>
+      <OutlineArrowIconBox />
+    </Link>
+  );
+}
+
 /** Bordered secondary CTA — portal-card arrow style as a standalone link. */
 export function SecondaryArrowLink({
   href,
