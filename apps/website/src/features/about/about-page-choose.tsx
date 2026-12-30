@@ -1,5 +1,3 @@
-"use client";
-
 import Image from "next/image";
 import { styles } from "@/styles/style";
 import { chooseQubitarsSection, chooseQubitarsStats } from "@/data";
@@ -11,7 +9,7 @@ const ChooseQubitars = () => {
       <div className="absolute inset-0">
         <Image
           src={chooseQubitarsSection.bgImage}
-          alt="Qubitars achievements and success metrics - AI software development company milestones and client satisfaction"
+          alt=""
           fill
           className="object-cover"
           priority

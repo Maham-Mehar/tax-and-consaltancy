@@ -10,7 +10,7 @@ export const chooseQubitarsStats = [
     src: "/images/choose-stat-retention.svg",
     value: "95%",
     title: "Client Retention",
-    description: "Steady value that builds long-term client trust.",
+    description: "Delivering consistent value that builds lasting client relationships.",
   },
   {
     src: "/images/choose-stat-reach.svg",

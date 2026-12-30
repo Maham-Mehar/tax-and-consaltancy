@@ -122,16 +122,49 @@ export const ABOUT_PAGE_COPY = {
   },
   services: {
     eyebrow: "Our Services",
-    headlineAccent: "Services",
-    headlineRest: "— Tax, Registration & Compliance Made Clear",
+    headlineLead: "Tax, Registration &",
+    headlineAccent: "Business Support",
     description:
-      "From income tax filing and NTN registration to bookkeeping and company setup — structured support with clear scope, organised documents and professional delivery for business owners in Pakistan.",
+      "From income tax filing and NTN registration to bookkeeping and company setup — choose focused help for a single requirement or structured support as your business grows.",
     cta: { label: "View All Services", href: "/services" },
-    mediaCta: { label: "Book a Consultation", href: "/book-a-consultation" },
-    showcase: {
-      src: "/images/accutax-tax-consultancy-hero.jpg",
-      alt: "AccuTax consultants providing tax and business advisory services",
-    },
+    cards: [
+      {
+        title: "Income Tax & FBR",
+        subtitle: "Returns & filings",
+        image: "/images/accutax-tax-consultancy-hero.jpg",
+        href: "/services/fbr-tax-filing",
+      },
+      {
+        title: "NTN & Registration",
+        subtitle: "FBR profiles & setup",
+        image: "/images/accutax-hero-desk.jpg",
+        href: "/services/ntn-registration",
+      },
+      {
+        title: "Accounting & Books",
+        subtitle: "Records & reporting",
+        image: "/images/accutax-accounting-support-banner.jpg",
+        href: "/book-a-consultation?service=Accounting%20%26%20Bookkeeping",
+      },
+      {
+        title: "Sales Tax",
+        subtitle: "Registration & returns",
+        image: "/images/Punjab-Services-Tax-Portal.png",
+        href: "/book-a-consultation?service=Sales%20Tax%20Support",
+      },
+      {
+        title: "Business Registration",
+        subtitle: "SECP & company setup",
+        image: "/images/Modern-SECP.png",
+        href: "/services/secp-company-registration",
+      },
+      {
+        title: "Business Advisory",
+        subtitle: "Planning & consultancy",
+        image: "/images/accutax-about-consultation.jpg",
+        href: "/book-a-consultation?service=Business%20Consultancy",
+      },
+    ] as const,
   },
   trust: {
     eyebrow: "Why AccuTax",
