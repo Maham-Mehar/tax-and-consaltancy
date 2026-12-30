@@ -4,7 +4,7 @@ import { ABOUT_PAGE_COPY } from "./about-page-content";
 
 const PAGE_GUTTER = "mx-4 sm:mx-8 lg:mx-18";
 
-const TAB_W = "clamp(11rem, 34vw, 17.5rem)";
+const TAB_W = "clamp(8.75rem, 25vw, 13.5rem)";
 
 export function AboutPageBanner() {
   const { banner, breadcrumbs } = ABOUT_PAGE_COPY;
@@ -35,7 +35,7 @@ export function AboutPageBanner() {
           </div>
 
           <nav
-            className="absolute bottom-0 right-0 z-10 flex min-h-[3.25rem] items-center justify-end gap-2 rounded-tl-[2.35rem] rounded-br-[1.75rem] border-0 bg-white px-5 py-3 text-sm shadow-[-2px_-2px_0_0_#ffffff] outline-none ring-0 sm:min-h-[3.5rem] sm:rounded-tl-[2.65rem] sm:rounded-br-[2.25rem] sm:px-6 lg:rounded-tl-[3rem] lg:rounded-br-[2.5rem]"
+            className="absolute bottom-0 -right-2 z-10 flex min-h-[3.25rem] items-center justify-end gap-2 rounded-tl-[2.35rem] border-0 bg-white px-5 py-3 text-sm outline-none ring-0 sm:min-h-[3.5rem] sm:rounded-tl-[2.65rem] sm:px-7 lg:rounded-tl-[3rem]"
             style={{ width: TAB_W }}
             aria-label="Breadcrumb"
           >

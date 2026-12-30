@@ -15,7 +15,6 @@ export function AboutPage() {
       <ChooseQubitars />
       <AboutPageMission />
       <AboutPageVision />
-     
       <FaqSection />
     </div>
   );

@@ -11,6 +11,7 @@ export const SERVICES_PAGE_COPY = {
       "From NTN registration and FBR filing to bookkeeping, SECP setup and ongoing advisory — defined scope, organised documents and professional delivery at each step.",
   },
   splitBlock: {
+    eyebrow: "Our Services",
     headlineLine1: "Tax, Registration &",
     headlineLine2: "Compliance Made Clear",
     autoIntervalMs: 5000,
