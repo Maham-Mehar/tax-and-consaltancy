@@ -72,25 +72,25 @@ export const ABOUT_PAGE_COPY = {
         icon: "clarity",
         title: "Clarity",
         description:
-          "We explain tax, compliance and documentation in plain language so you know what is required and what happens next.",
+          "Tax and compliance in plain language — clear on what's needed and what comes next.",
       },
       {
         icon: "transparency",
         title: "Transparency",
         description:
-          "Open scope, fees and timelines before work begins — so expectations stay aligned from the first conversation.",
+          "Scope, fees and timelines agreed before work starts — expectations aligned from day one.",
       },
       {
         icon: "excellence",
         title: "Professional Standards",
         description:
-          "Qualified guidance on tax, accounting and registration with organised delivery you can rely on at each milestone.",
+          "Qualified guidance on tax, accounting and registration with organised, dependable delivery.",
       },
       {
         icon: "partnership",
         title: "Client Partnership",
         description:
-          "Support shaped around your business activities — whether you need one-off help or ongoing compliance alongside growth.",
+          "Support fitted to how you operate — one-off filings or ongoing compliance as you grow.",
       },
     ] as const,
   },
@@ -130,37 +130,37 @@ export const ABOUT_PAGE_COPY = {
     cards: [
       {
         title: "Income Tax & FBR",
-        subtitle: "Returns & filings",
+        subtitle: "Tax returns\nFBR filings",
         image: "/images/accutax-tax-consultancy-hero.jpg",
         href: "/services/fbr-tax-filing",
       },
       {
         title: "NTN & Registration",
-        subtitle: "FBR profiles & setup",
+        subtitle: "NTN & profiles\nRegistration",
         image: "/images/accutax-hero-desk.jpg",
         href: "/services/ntn-registration",
       },
       {
         title: "Accounting & Books",
-        subtitle: "Records & reporting",
+        subtitle: "Books & ledgers\nReporting",
         image: "/images/accutax-accounting-support-banner.jpg",
         href: "/book-a-consultation?service=Accounting%20%26%20Bookkeeping",
       },
       {
         title: "Sales Tax",
-        subtitle: "Registration & returns",
+        subtitle: "Tax registration\nReturn filing",
         image: "/images/Punjab-Services-Tax-Portal.png",
         href: "/book-a-consultation?service=Sales%20Tax%20Support",
       },
       {
         title: "Business Registration",
-        subtitle: "SECP & company setup",
+        subtitle: "SECP setup\nCompany filing",
         image: "/images/Modern-SECP.png",
         href: "/services/secp-company-registration",
       },
       {
         title: "Business Advisory",
-        subtitle: "Planning & consultancy",
+        subtitle: "Business planning\nConsultancy",
         image: "/images/accutax-about-consultation.jpg",
         href: "/book-a-consultation?service=Business%20Consultancy",
       },

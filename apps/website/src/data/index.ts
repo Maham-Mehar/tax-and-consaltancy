@@ -10,7 +10,8 @@ export const chooseQubitarsStats = [
     src: "/images/choose-stat-retention.svg",
     value: "95%",
     title: "Client Retention",
-    description: "Delivering consistent value that builds lasting client relationships.",
+    description:
+      "Clear scope and steady delivery that build honest, lasting client relationships.",
   },
   {
     src: "/images/choose-stat-reach.svg",
@@ -21,8 +22,9 @@ export const chooseQubitarsStats = [
   {
     src: "/images/choose-stat-efficiency.svg",
     value: "90%",
-    title: "Automation Efficiency",
-    description: "Streamlining processes to save time and boost productivity.",
+    title: "Faster Delivery",
+    description:
+      "Organised workflows and clear checklists that save time and keep your filings on track.",
   },
   {
     src: "/images/choose-stat-partner.svg",

@@ -17,7 +17,9 @@ type ServiceCard = (typeof ABOUT_PAGE_COPY.services.cards)[number];
 function CardArrowChip({ compact }: { compact?: boolean }) {
   return (
     <span
-      className={`inline-flex shrink-0 items-center justify-center rounded-full bg-[#0088fc] text-white shadow-sm ${
+      className={`inline-flex shrink-0 items-center justify-center rounded-full text-white ${
+        compact ? "bg-[#0088fc]" : "bg-[linear-gradient(135deg,#01c2fd_0%,#0088fc_48%,#0136e9_100%)]"
+      } ${
         compact ? "h-7 w-7" : "h-8 w-8 sm:h-9 sm:w-9"
       }`}
       aria-hidden
@@ -46,18 +48,21 @@ function ServiceShowcaseCard({
 }) {
   const tween = animateSize ? "500ms" : "0ms";
 
+  const cardMergeGradient =
+    "linear-gradient(to top, #05183E 0%, #05183E 7%, rgba(5,24,62,0.92) 14%, rgba(5,24,62,0.5) 24%, rgba(5,24,62,0.15) 32%, transparent 42%)";
+
   return (
     <Link
       href={card.href}
       style={{ transitionDuration: tween }}
-      className={`group relative box-border flex w-[11.5rem] shrink-0 flex-col overflow-hidden rounded-[14px] bg-[#061f52] transition-[height,box-shadow,transform] ease-in-out sm:w-[14rem] lg:w-[15.25rem] ${
+      className={`group relative isolate box-border flex w-[11.5rem] shrink-0 flex-col overflow-hidden rounded-[14px] bg-[#05183E] shadow-none transition-[height,transform] ease-in-out sm:w-[14rem] lg:w-[15.25rem] ${
         isActive
-          ? "z-20 h-[19.25rem] shadow-[0_10px_28px_rgba(11,13,86,0.12)] sm:h-[21rem] lg:h-[21.5rem]"
-          : "z-10 h-[16.75rem] shadow-[0_6px_18px_rgba(11,13,86,0.08)] sm:h-[17.5rem] lg:h-[18.25rem]"
+          ? "z-20 h-[19.25rem] sm:h-[21rem] lg:h-[21.5rem]"
+          : "z-10 h-[16.75rem] sm:h-[17.5rem] lg:h-[18.25rem]"
       }`}
       aria-current={isActive ? "true" : undefined}
     >
-      <div className="relative min-h-0 flex-1 bg-[#dfe8f2]">
+      <div className="absolute inset-0 overflow-hidden">
         <Image
           src={card.image}
           alt={card.title}
@@ -67,40 +72,49 @@ function ServiceShowcaseCard({
           className="object-cover transition-transform ease-in-out group-hover:scale-[1.02]"
           priority={isActive}
         />
-        <div
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-7 bg-gradient-to-t from-[#061f52] via-[#061f52]/55 to-transparent sm:h-8"
-          aria-hidden
-        />
       </div>
 
       <div
+        className="pointer-events-none absolute inset-0"
+        style={{ background: cardMergeGradient }}
+        aria-hidden
+      />
+
+      <div
         style={{ transitionDuration: tween }}
-        className={`relative shrink-0 bg-gradient-to-b from-[#0a358a] via-[#072d6e] to-[#061f52] text-white transition-[padding] ease-in-out ${
+        className={`relative z-[1] mt-auto text-white transition-[padding] ease-in-out ${
           isActive
-            ? "min-h-[6.25rem] px-3.5 py-3.5 sm:min-h-[6.75rem] sm:px-4 sm:py-4"
-            : "min-h-[5.5rem] px-3 py-3 sm:min-h-[6rem] sm:px-3.5 sm:py-3.5"
+            ? "px-3.5 pb-2.5 pt-6 sm:px-4 sm:pb-3 sm:pt-7"
+            : "px-3 pb-2 pt-5 sm:px-3.5 sm:pb-2.5 sm:pt-6"
         }`}
       >
         <div className="flex items-end gap-2">
           <span
-            className={`mb-1 shrink-0 rounded-full bg-[#01c2fd] ${isActive ? "h-9 w-[3px] sm:h-10" : "h-7 w-[2px]"}`}
+            className={`mb-0.5 h-9 w-[3.5px] shrink-0 self-end rounded-full sm:h-10 sm:w-1 ${
+              isActive ? "bg-[#01c2fd]" : "invisible"
+            }`}
             aria-hidden
           />
           <div className="min-w-0 flex-1 text-left">
             <p
-              className={`font-display font-semibold leading-snug ${
-                isActive ? "text-[0.95rem] sm:text-base" : "text-[0.78rem] sm:text-[0.84rem]"
-              }`}
+              className="truncate font-display text-[0.88rem] font-semibold leading-snug sm:text-[0.95rem] lg:text-base"
+              title={card.title}
             >
               {card.title}
             </p>
-            <p
-              className={`mt-1 font-medium uppercase tracking-[0.11em] text-[#7dd3ff]/90 ${
-                isActive ? "text-[0.62rem] sm:text-[0.68rem]" : "text-[0.55rem] sm:text-[0.6rem]"
-              }`}
+            <div
+              className="mt-1 flex min-h-[2.15rem] flex-col gap-px sm:min-h-[2.35rem] sm:gap-0.5"
+              title={card.subtitle.replace(/\n/g, " ")}
             >
-              {card.subtitle}
-            </p>
+              {card.subtitle.split("\n").slice(0, 2).map((line) => (
+                <span
+                  key={line}
+                  className="block truncate text-[0.6rem] font-medium uppercase leading-snug tracking-[0.05em] text-[#7dd3ff]/90 sm:text-[0.65rem] lg:text-[0.68rem]"
+                >
+                  {line}
+                </span>
+              ))}
+            </div>
           </div>
           <CardArrowChip compact={!isActive} />
         </div>
@@ -123,6 +137,8 @@ function AboutPageServicesCarousel() {
   const [offsetIndex, setOffsetIndex] = useState(0);
   const [translateX, setTranslateX] = useState(0);
   const [slideTransition, setSlideTransition] = useState(false);
+  /** Skip height tween when jumping the infinite loop (duplicate card → first copy). */
+  const [suppressSizeTween, setSuppressSizeTween] = useState(false);
 
   const leadIndex = offsetIndex % cardCount;
 
@@ -161,16 +177,24 @@ function AboutPageServicesCarousel() {
       if (!slidingRef.current) return;
 
       slidingRef.current = false;
-      setSlideTransition(false);
 
       if (offsetIndex >= cardCount) {
         stepPxRef.current = stepPxRef.current || measureStep();
+        setSuppressSizeTween(true);
         setOffsetIndex(0);
         setTranslateX(0);
       }
+
+      setSlideTransition(false);
     },
     [cardCount, measureStep, offsetIndex],
   );
+
+  useEffect(() => {
+    if (!suppressSizeTween) return;
+    const id = window.requestAnimationFrame(() => setSuppressSizeTween(false));
+    return () => window.cancelAnimationFrame(id);
+  }, [suppressSizeTween, offsetIndex]);
 
   useEffect(() => {
     const id = window.setInterval(advanceSlide, AUTO_SLIDE_MS);
@@ -188,17 +212,25 @@ function AboutPageServicesCarousel() {
   };
 
   return (
-    <section className="bg-white py-14 sm:py-16 lg:py-20" aria-labelledby="about-services-heading">
-      <div className={`${PAGE_GUTTER} mx-auto max-w-7xl`}>
-        <div className="grid grid-cols-12 items-center gap-10 lg:gap-8 xl:gap-10">
-          <div className="col-span-12 lg:col-span-4">
+    <section className="relative overflow-x-clip bg-white py-14 sm:py-16 lg:py-20" aria-labelledby="about-services-heading">
+      <div
+        className="pointer-events-none absolute -right-16 top-6 h-56 w-56 rounded-full border border-[#0088fc]/12 sm:-right-8 sm:top-10 sm:h-72 sm:w-72"
+        aria-hidden
+      />
+      <div
+        className="pointer-events-none absolute right-8 top-20 h-40 w-40 rounded-full border border-[#0088fc]/10 sm:right-16 sm:top-24 sm:h-48 sm:w-48"
+        aria-hidden
+      />
+      <div className={`${PAGE_GUTTER} relative mx-auto max-w-7xl`}>
+        <div className="grid grid-cols-12 items-center gap-10 lg:gap-12 xl:gap-14">
+          <div className="col-span-12 lg:col-span-5">
             <AboutSectionEyebrow>{services.eyebrow}</AboutSectionEyebrow>
             <h2
               id="about-services-heading"
               className="mt-3 font-display text-[1.85rem] font-bold leading-[1.1] tracking-tight text-ax-navy sm:text-[2.15rem] lg:mt-4 lg:text-[2.35rem] xl:text-[2.55rem]"
             >
               {services.headlineLead}
-              <span className="mt-1 block text-[#0136e9]">{services.headlineAccent}</span>
+              <span className="mt-1 block text-[#0088fc]">{services.headlineAccent}</span>
             </h2>
             <p className="mt-5 text-base leading-relaxed text-ax-text-muted sm:text-[1.05rem]">
               {services.description}
@@ -208,9 +240,9 @@ function AboutPageServicesCarousel() {
             </GradientArrowLink>
           </div>
 
-          <div className="col-span-12 lg:col-span-8">
+          <div className="col-span-12 min-w-0 lg:col-span-7 lg:-mr-18 lg:pr-0 xl:-mr-[5.75rem]">
             <div
-              className="ms-auto w-full max-w-[42.5rem] overflow-hidden sm:max-w-[43.5rem] lg:max-w-[50.25rem]"
+              className="w-full max-w-[44rem] overflow-hidden sm:max-w-[46rem] lg:max-w-none"
               role="region"
               aria-label="Service highlights"
               aria-live="polite"
@@ -230,7 +262,7 @@ function AboutPageServicesCarousel() {
                       key={`${card.title}-${trackIndex}`}
                       card={card}
                       isActive={trackIndex === offsetIndex}
-                      animateSize={!slideTransition}
+                      animateSize={!slideTransition && !suppressSizeTween}
                     />
                   ))}
                 </div>
