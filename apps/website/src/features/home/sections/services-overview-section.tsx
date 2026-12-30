@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { ServiceIcon } from "../components/service-icon";
-import { HERO_COPY, HOMEPAGE_SERVICES, SERVICES_SECTION_COPY } from "../data/homepage-content";
+import { HOMEPAGE_MEDIA, HOMEPAGE_SERVICES, SERVICES_SECTION_COPY } from "../data/homepage-content";
 
 const PAGE_GUTTER = "mx-4 sm:mx-8 lg:mx-18";
 
@@ -46,7 +46,7 @@ export function ServicesOverviewSection() {
       <div className={PAGE_GUTTER}>
         <div className="max-w-3xl text-left">
           <p className="font-mono text-xs font-bold uppercase tracking-[0.14em] text-[#0088fc] sm:text-[0.8125rem]">
-            Our Services
+            {SERVICES_SECTION_COPY.eyebrow}
           </p>
           <h2
             id="services-heading"
@@ -75,15 +75,15 @@ export function ServicesOverviewSection() {
               />
               <div className="relative h-full overflow-hidden rounded-[28px] ring-1 ring-ax-border">
                 <Image
-                  src="/images/accutax-about-consultation.jpg"
-                  alt="An Accutax consultant reviewing documents with a client"
+                  src={HOMEPAGE_MEDIA.servicesCenter.src}
+                  alt={HOMEPAGE_MEDIA.servicesCenter.alt}
                   fill
                   sizes="(max-width: 1024px) 384px, 30vw"
                   className="object-cover object-[30%_50%]"
                 />
                 <div className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-[#0b0d56]/70 to-transparent" aria-hidden />
                 <p className="absolute inset-x-6 bottom-6 font-display text-lg font-semibold leading-snug text-white">
-                  {HERO_COPY.supportingLine}
+                  {HOMEPAGE_MEDIA.servicesCenter.caption}
                 </p>
               </div>
             </div>

@@ -1,5 +1,5 @@
 import Image from "next/image";
-import { ABOUT_COPY } from "../data/homepage-content";
+import { ABOUT_COPY, HOMEPAGE_MEDIA } from "../data/homepage-content";
 
 const PAGE_GUTTER = "mx-4 sm:mx-8 lg:mx-18";
 
@@ -163,8 +163,8 @@ function AboutSectionImage() {
         style={photoFrameStyle}
       >
         <Image
-          src="/images/accutax-about-consultation.jpg"
-          alt="Consultant reviewing financial documents with a client"
+          src={HOMEPAGE_MEDIA.aboutPortrait.src}
+          alt={HOMEPAGE_MEDIA.aboutPortrait.alt}
           fill
           className="rounded-full object-cover object-center"
           sizes="(max-width: 640px) 90vw, (max-width: 1280px) 42vw, 440px"

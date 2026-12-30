@@ -8,14 +8,6 @@ import { FooterNewsletter } from "./footer-newsletter";
 
 const PAGE_GUTTER = "mx-4 sm:mx-8 lg:mx-18";
 
-const QUICK_HREF: Record<(typeof FOOTER_COPY.quickLinks)[number], string> = {
-  About: "/about",
-  Services: "/services",
-  "How We Work": "/#how-we-work",
-  "Tools & Resources": "/#tools",
-  "Book a Consultation": "/book-a-consultation",
-};
-
 function SectionHeading({ children }: { children: string }) {
   return (
     <div>
@@ -113,13 +105,13 @@ export function SiteFooter() {
               <div className="h-fit w-full lg:border-x lg:border-[#d9e9f2] lg:px-5 xl:px-6">
                 <SectionHeading>Quick Links</SectionHeading>
                 <nav className="mt-4 flex flex-col gap-0" aria-label="Footer">
-                  {FOOTER_COPY.quickLinks.map((label) => (
+                  {FOOTER_COPY.quickLinks.map((item) => (
                     <Link
-                      key={label}
-                      href={QUICK_HREF[label]}
+                      key={item.href}
+                      href={item.href}
                       className="group flex items-center justify-between gap-2 py-1.3 text-sm font-medium text-ax-navy/85 transition hover:text-ax-navy"
                     >
-                      <span>{label}</span>
+                      <span>{item.label}</span>
                       <span
                         className="text-ax-navy/35 transition group-hover:translate-x-0.5 group-hover:text-ax-navy"
                         aria-hidden

@@ -14,7 +14,12 @@ import Link from "next/link";
 import { Open_Sans } from "next/font/google";
 import { AnimatePresence, motion, usePresence } from "framer-motion";
 import { STAGE_FOCUS, STAGE_SRC } from "./hero/hero-stage";
-import { HERO_SLIDES, HERO_TRUST_POINTS, type HeroSlide } from "./hero/hero-slides";
+import {
+  HERO_SLIDES,
+  HERO_TRUST_POINTS,
+  HERO_UI,
+  type HeroSlide,
+} from "./data/homepage-content";
 
 const heroFont = Open_Sans({ subsets: ["latin"], weight: ["600", "700"], display: "swap" });
 
@@ -94,7 +99,7 @@ const ArrowIcon = () => (
 const SlideSizer = ({ slide, ctaRef }: { slide: HeroSlide; ctaRef: (el: HTMLSpanElement | null) => void }) => (
   <div>
     <span className={eyebrowClass}>
-      [ Accutax Helps You <span className="inline-block whitespace-nowrap px-1.5">{slide.verb}_</span> ]
+      [ {HERO_UI.eyebrowLead} <span className="inline-block whitespace-nowrap px-1.5">{slide.verb}_</span> ]
     </span>
     <div className={titleClass}>
       {slide.titleLines.map((line) => (
@@ -167,7 +172,7 @@ const SlideLayer = ({ slide, animateIn, reduced, ctaFrom, ctaTo }: SlideLayerPro
     <div className={cx(leaving && "pointer-events-none")} aria-hidden={leaving || undefined}>
       <span className={cx(eyebrowClass, "text-white")}>
         <span style={constant}>
-          <span className="text-[#8f7bff]">[</span> Accutax Helps You
+          <span className="text-[#8f7bff]">[</span> {HERO_UI.eyebrowLead}
         </span>{" "}
         <span className="relative inline-block whitespace-nowrap px-1.5 text-[#b3a6ff]" style={constant}>
           <span className="absolute inset-0 rounded-[4px] border border-[#7b61ff]/70 bg-[#6b4dff]/20" aria-hidden />
@@ -407,7 +412,9 @@ export function HeroSection() {
           </div>
 
           <div>
-            <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-white/55">Why Accutax</p>
+            <p className="mb-2.5 text-[11px] font-semibold uppercase tracking-[0.12em] text-white/55">
+              {HERO_UI.trustRailLabel}
+            </p>
             <ul className="flex flex-wrap items-center gap-x-5 gap-y-2">
               {HERO_TRUST_POINTS.map((point) => (
                 <li key={point} className="flex items-center gap-2 text-[13px] font-medium text-white/90 md:text-[14px]">

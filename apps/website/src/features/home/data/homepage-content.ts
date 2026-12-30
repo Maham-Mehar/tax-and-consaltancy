@@ -10,7 +10,57 @@ export const HERO_COPY = {
   supportingLine: "Clear advice. Organised records. Practical next steps.",
 } as const;
 
+export const HERO_UI = {
+  eyebrowLead: "Accutax Helps You",
+  trustRailLabel: "Why Accutax",
+  brandSlideCta: { label: "Get Started", href: "/book-a-consultation" },
+} as const;
+
+export const SITE_HEADER_COPY = {
+  logoAlt: "AccuTax",
+  consultationHref: "/book-a-consultation",
+  nav: [
+    { label: "Home", href: "/" },
+    { label: "About", href: "/about" },
+    { label: "Services", href: "/services" },
+    { label: "How We Work", href: "/#how-we-work" },
+    { label: "Tools & Resources", href: "/#tools" },
+  ] as const,
+} as const;
+
+export const HOMEPAGE_METADATA = {
+  title: "Tax & Business Consultancy in Pakistan | Accutax",
+  description:
+    "Accutax supports businesses and freelancers in Pakistan with tax returns, NTN registration, bookkeeping and business setup. Book a consultation.",
+  openGraph: {
+    title: "Accutax — Tax & Business Consultancy in Pakistan",
+    description:
+      "Practical support for tax returns, business registration, bookkeeping and your next business step.",
+    type: "website" as const,
+  },
+} as const;
+
+export const HOMEPAGE_MEDIA = {
+  aboutPortrait: {
+    src: "/images/accutax-about-consultation.jpg",
+    alt: "Consultant reviewing financial documents with a client",
+  },
+  servicesCenter: {
+    src: "/images/accutax-about-consultation.jpg",
+    alt: "An Accutax consultant reviewing documents with a client",
+    caption: HERO_COPY.supportingLine,
+  },
+  process: {
+    consultation: { src: "/images/accutax-about-consultation.jpg", objectPosition: "22% 50%", alt: "" },
+    desk: { src: "/images/accutax-hero-desk.jpg", objectPosition: "85% 50%", alt: "" },
+  },
+  taxCalculatorsBackground: "/images/bannerbg.png",
+  toolsHero: "/images/AccuTax-Laptop-Orbit.png",
+  advantageBanner: "/images/Tax-Shield-Banner.png",
+} as const;
+
 export const SERVICES_SECTION_COPY = {
+  eyebrow: "Our Services",
   h2: "Tax, Accounting & Business Support",
   intro:
     "Get help with a specific requirement or choose ongoing support for your business finances and compliance.",
@@ -119,6 +169,7 @@ export const ADVANTAGE_COPY = {
 
 export const PROCESS_COPY = {
   eyebrow: "HOW WE WORK",
+  kicker: "How It Works",
   h2: "From First Conversation to Your Next Step",
   intro:
     "Know what is happening at each stage, with defined steps and clear responsibilities throughout.",
@@ -187,6 +238,7 @@ export const WHY_CHOOSE = [
 export const TAX_CALCULATORS_COPY = {
   eyebrow: "TAX TOOLS",
   h2: "Tax Calculators",
+  backgroundSrc: HOMEPAGE_MEDIA.taxCalculatorsBackground,
 } as const;
 
 export const TAX_CALCULATORS = [
@@ -223,6 +275,7 @@ export const TOOLS_COPY = {
     "Find useful resources for taxpayer checks, tax filings and company registration. If you are unsure which process applies, Accutax can help you understand your next step.",
   note: "These links open official government websites. Accutax is an independent service provider.",
   exploreCta: "Explore Portals",
+  heroImage: HOMEPAGE_MEDIA.toolsHero,
 } as const;
 
 /** Official portal cards — building imagery for the tools section grid. */
@@ -326,7 +379,13 @@ export const FOOTER_COPY = {
   tagline: "TAX · CONSULT · GROW",
   brandDescription:
     "Your trusted partner for tax, compliance and business advisory services in Pakistan.",
-  quickLinks: ["About", "Services", "How We Work", "Tools & Resources", "Book a Consultation"] as const,
+  quickLinks: [
+    { label: "About", href: "/about" },
+    { label: "Services", href: "/services" },
+    { label: "How We Work", href: "/#how-we-work" },
+    { label: "Tools & Resources", href: "/#tools" },
+    { label: "Book a Consultation", href: "/book-a-consultation" },
+  ] as const,
   policyLinks: [
     { label: "Privacy Policy", href: "#" },
     { label: "Terms of Service", href: "#" },
@@ -347,3 +406,77 @@ export const FOOTER_SOCIAL = [
   { id: "facebook", label: "Facebook", href: "#" },
   { id: "youtube", label: "YouTube", href: "#" },
 ] as const;
+
+export type HeroSlide = {
+  id: string;
+  /** Typed into the eyebrow: "[ Accutax Helps You <verb>_ ]" */
+  verb: string;
+  titleLines: readonly string[];
+  /** Word in the title drawn in the brand violet */
+  accent?: string;
+  description: string;
+  cta: { label: string; href: string };
+};
+
+function heroSlideFromService(id: (typeof HOMEPAGE_SERVICES)[number]["id"]) {
+  const service = HOMEPAGE_SERVICES.find((item) => item.id === id)!;
+  return {
+    id: service.id,
+    description: service.description,
+    cta: { label: service.cta, href: service.href },
+  };
+}
+
+/** First slide is the brand hero; the rest walk through core services. */
+export const HERO_SLIDES: readonly HeroSlide[] = [
+  {
+    id: "hero",
+    verb: "Grow",
+    titleLines: ["Empowering Your", "Financial Future"],
+    accent: "Financial",
+    description: HERO_COPY.subheading,
+    cta: HERO_UI.brandSlideCta,
+  },
+  {
+    ...heroSlideFromService("income-tax"),
+    verb: "File",
+    titleLines: ["Income Tax", "Return Filing"],
+    accent: "Income",
+    description:
+      "Support with organising income records, preparing tax returns and completing authorised filings based on your circumstances. Review your prepared information before anything is submitted.",
+    cta: { label: HOMEPAGE_SERVICES[0].cta, href: HOMEPAGE_SERVICES[0].href },
+  },
+  {
+    ...heroSlideFromService("ntn"),
+    verb: "Register",
+    titleLines: ["NTN & Tax", "Registration"],
+    accent: "NTN",
+    description:
+      "Get help with FBR registration, business particulars and the information needed to maintain your tax registration profile, with clear document requirements and guidance on your next steps.",
+    cta: { label: HOMEPAGE_SERVICES[1].cta, href: HOMEPAGE_SERVICES[1].href },
+  },
+  {
+    ...heroSlideFromService("bookkeeping"),
+    verb: "Organise",
+    titleLines: ["Accounting &", "Bookkeeping"],
+    accent: "Accounting",
+    description:
+      "Keep transactions, bank records and expenses organised, with clear financial reports that help you understand your business performance, plus monthly accounting support where agreed.",
+    cta: { label: HOMEPAGE_SERVICES[2].cta, href: HOMEPAGE_SERVICES[2].href },
+  },
+  {
+    ...heroSlideFromService("business-setup"),
+    verb: "Set Up",
+    titleLines: ["Business & Company", "Registration"],
+    accent: "Business",
+    description:
+      "Understand your business setup options and get practical support with registration documents, SECP company incorporation requirements and the next compliance steps for your business.",
+    cta: { label: HOMEPAGE_SERVICES[4].cta, href: HOMEPAGE_SERVICES[4].href },
+  },
+];
+
+/** Bottom-rail trust points (split from HERO_COPY.supportingLine). */
+export const HERO_TRUST_POINTS = HERO_COPY.supportingLine
+  .split(".")
+  .map((part) => part.trim())
+  .filter(Boolean);

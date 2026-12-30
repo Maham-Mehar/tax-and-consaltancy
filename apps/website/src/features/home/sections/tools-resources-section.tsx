@@ -3,7 +3,6 @@ import type { ReactNode } from "react";
 import { GradientArrowLink, SecondaryArrowAffordance } from "@/components/design-system/buttons";
 import { TOOL_RESOURCES, TOOLS_COPY } from "../data/homepage-content";
 
-const TOOLS_HERO_IMAGE = "/images/AccuTax-Laptop-Orbit.png";
 const PAGE_GUTTER = "mx-4 sm:mx-8 lg:mx-18";
 
 const PORTAL_ICONS: Record<(typeof TOOL_RESOURCES)[number]["id"], ReactNode> = {
@@ -116,7 +115,7 @@ export function ToolsResourcesSection() {
 
           <div className="relative mx-auto w-full max-w-[min(100%,26rem)] sm:max-w-xl md:max-w-2xl lg:mx-0 lg:ml-auto lg:max-w-[34rem] xl:max-w-[35rem]">
             <Image
-              src={TOOLS_HERO_IMAGE}
+              src={TOOLS_COPY.heroImage}
               alt=""
               width={1024}
               height={1024}

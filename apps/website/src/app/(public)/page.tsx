@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { HOMEPAGE_METADATA } from "@/features/home/data/homepage-content";
 import { HeroSection } from "@/features/home/hero-section";
 import { SiteFooter } from "@/features/home/site-footer";
 import { SiteHeader } from "@/features/home/site-header";
@@ -10,17 +11,7 @@ import { ServicesOverviewSection } from "@/features/home/sections/services-overv
 import { TaxCalculatorsSection } from "@/features/home/sections/tax-calculators-section";
 import { ToolsResourcesSection } from "@/features/home/sections/tools-resources-section";
 
-export const metadata: Metadata = {
-  title: "Tax & Business Consultancy in Pakistan | Accutax",
-  description:
-    "Accutax supports businesses and freelancers in Pakistan with tax returns, NTN registration, bookkeeping and business setup. Book a consultation.",
-  openGraph: {
-    title: "Accutax — Tax & Business Consultancy in Pakistan",
-    description:
-      "Practical support for tax returns, business registration, bookkeeping and your next business step.",
-    type: "website",
-  },
-};
+export const metadata: Metadata = HOMEPAGE_METADATA;
 
 export default function HomePage() {
   return (

@@ -25,7 +25,7 @@ export function TaxCalculatorsSection() {
     >
       {/* Native img — serves full-res PNG from /public (no Next.js resize/compress). */}
       <img
-        src="/images/bannerbg.png"
+        src={TAX_CALCULATORS_COPY.backgroundSrc}
         alt=""
         decoding="async"
         fetchPriority="high"

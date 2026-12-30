@@ -1,7 +1,7 @@
 import Image from "next/image";
 import type { ReactNode } from "react";
 import { SecondaryArrowLink } from "@/components/design-system/buttons";
-import { PROCESS_COPY, PROCESS_STEPS } from "../data/homepage-content";
+import { HOMEPAGE_MEDIA, PROCESS_COPY, PROCESS_STEPS } from "../data/homepage-content";
 
 const PAGE_GUTTER = "mx-4 sm:mx-8 lg:mx-18";
 
@@ -93,7 +93,7 @@ export function ProcessSection() {
         <div className={`relative grid gap-x-2 lg:grid-cols-3 ${SECTION_GRADIENT}`}>
           <div className="flex flex-col justify-center lg:col-span-2 lg:col-start-2 lg:row-start-1">
             <div className="flex h-full min-h-[200px] flex-col justify-center rounded-none rounded-bl-[32px] bg-white p-8 shadow-[0_22px_50px_-28px_rgba(16,43,70,0.12)] md:p-10 lg:pl-10">
-              <p className="text-lg font-medium text-[#0088fc]">How It Works</p>
+              <p className="text-lg font-medium text-[#0088fc]">{PROCESS_COPY.kicker}</p>
               <h2
                 id="process-heading"
                 className="mt-4 font-display text-4xl font-semibold leading-[1.1] tracking-tight text-ax-navy md:text-5xl lg:text-[3.6rem]"
@@ -106,8 +106,9 @@ export function ProcessSection() {
           <StepCard index={0} className="lg:col-start-1 lg:row-start-1" />
 
           <Photo
-            src="/images/accutax-about-consultation.jpg"
-            position="22% 50%"
+            src={HOMEPAGE_MEDIA.process.consultation.src}
+            position={HOMEPAGE_MEDIA.process.consultation.objectPosition}
+            alt={HOMEPAGE_MEDIA.process.consultation.alt}
             className="hidden lg:col-start-1 lg:row-start-2 lg:block"
           />
           <StepCard index={1} className="lg:col-start-2 lg:row-start-2" />
@@ -124,8 +125,9 @@ export function ProcessSection() {
           </div>
 
           <Photo
-            src="/images/accutax-hero-desk.jpg"
-            position="85% 50%"
+            src={HOMEPAGE_MEDIA.process.desk.src}
+            position={HOMEPAGE_MEDIA.process.desk.objectPosition}
+            alt={HOMEPAGE_MEDIA.process.desk.alt}
             className="lg:col-span-2 lg:col-start-1 lg:row-start-3"
           />
           <StepCard index={2} className="lg:col-start-3 lg:row-start-3" />

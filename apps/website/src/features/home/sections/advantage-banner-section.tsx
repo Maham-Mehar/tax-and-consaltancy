@@ -1,7 +1,6 @@
 import Image from "next/image";
 import Link from "next/link";
-import { ADVANTAGE_COPY, WHY_CHOOSE, WHY_COPY } from "../data/homepage-content";
-import taxShieldBanner from "../../../../public/images/Tax-Shield-Banner.png";
+import { ADVANTAGE_COPY, HOMEPAGE_MEDIA, WHY_CHOOSE, WHY_COPY } from "../data/homepage-content";
 
 const BRAND_GRADIENT = "bg-[linear-gradient(135deg,#01c2fd_0%,#0088fc_50%,#0136e9_100%)]";
 
@@ -100,10 +99,10 @@ export function AdvantageBannerSection() {
       <div className={`${ADVANTAGE_INSET} relative -mt-24 lg:-mt-24`}>
         <div className="relative w-full overflow-hidden rounded-[2rem] bg-white leading-none shadow-[0_28px_80px_-40px_rgba(11,13,86,0.38)] ring-1 ring-ax-border/70 md:rounded-[2.5rem]">
             <Image
-              src={taxShieldBanner}
+              src={HOMEPAGE_MEDIA.advantageBanner}
               alt=""
-              width={taxShieldBanner.width}
-              height={taxShieldBanner.height}
+              width={1920}
+              height={480}
               className="mx-auto block h-auto w-full max-h-[128px] max-w-none object-contain object-center sm:max-h-[182px] lg:max-h-[196px]"
               sizes="100vw"
               priority

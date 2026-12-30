@@ -39,7 +39,8 @@
 }
 
 html {
-  scroll-behavior: smooth;
+  /* `auto` so route changes snap to top; section jumps use scrollIntoView in the header. */
+  scroll-behavior: auto;
 }
 
 body {
