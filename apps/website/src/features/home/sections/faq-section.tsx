@@ -7,15 +7,17 @@ import { FAQ_COPY, FAQ_ITEMS } from "../data/homepage-content";
 
 const PAGE_GUTTER = "mx-4 sm:mx-8 lg:mx-18";
 
-const LEFT_COLUMN_INDICES = FAQ_ITEMS.map((_, index) => index).filter((index) => index % 2 === 0);
-const RIGHT_COLUMN_INDICES = FAQ_ITEMS.map((_, index) => index).filter((index) => index % 2 === 1);
+type FaqItem = (typeof FAQ_ITEMS)[number];
+type FaqCopy = typeof FAQ_COPY;
 
 function FaqColumn({
+  items,
   indices,
   openIndex,
   setOpenIndex,
   reduced,
 }: {
+  items: readonly FaqItem[];
   indices: number[];
   openIndex: number | null;
   setOpenIndex: Dispatch<SetStateAction<number | null>>;
@@ -24,7 +26,7 @@ function FaqColumn({
   return (
     <ul className="list-none">
       {indices.map((index) => {
-        const item = FAQ_ITEMS[index];
+        const item = items[index];
         const isOpen = openIndex === index;
         return (
           <li key={item.question} className="border-b border-ax-border">
@@ -59,29 +61,41 @@ function FaqColumn({
   );
 }
 
-export function FaqSection({ topSpacing = "default" }: { topSpacing?: "default" | "tight" }) {
+export function FaqSection({
+  topSpacing = "default",
+  copy = FAQ_COPY,
+  items = FAQ_ITEMS,
+}: {
+  topSpacing?: "default" | "tight";
+  copy?: FaqCopy;
+  items?: readonly FaqItem[];
+}) {
   const [openIndex, setOpenIndex] = useState<number | null>(0);
   const reduced = useReducedMotion();
   const topSpacingClass = topSpacing === "tight" ? "mt-8 lg:mt-10" : "mt-12 lg:mt-16";
+  const leftColumnIndices = items.map((_, index) => index).filter((index) => index % 2 === 0);
+  const rightColumnIndices = items.map((_, index) => index).filter((index) => index % 2 === 1);
 
   return (
     <section
-      id="faqs"
+      id={copy.sectionId}
       className={`scroll-mt-24 pb-16 lg:pb-20 ${topSpacingClass}`}
-      aria-labelledby="faq-heading"
+      aria-labelledby={copy.headingId}
     >
       <div className={PAGE_GUTTER}>
-        <AboutSectionHeader id="faq-heading" eyebrow={FAQ_COPY.eyebrow} title={FAQ_COPY.h2} />
+        <AboutSectionHeader id={copy.headingId} eyebrow={copy.eyebrow} title={copy.h2} />
 
         <div className="mt-8 grid items-start gap-x-10 md:grid-cols-2 md:gap-x-12 lg:mt-10">
           <FaqColumn
-            indices={LEFT_COLUMN_INDICES}
+            items={items}
+            indices={leftColumnIndices}
             openIndex={openIndex}
             setOpenIndex={setOpenIndex}
             reduced={reduced}
           />
           <FaqColumn
-            indices={RIGHT_COLUMN_INDICES}
+            items={items}
+            indices={rightColumnIndices}
             openIndex={openIndex}
             setOpenIndex={setOpenIndex}
             reduced={reduced}

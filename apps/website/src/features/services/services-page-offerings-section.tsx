@@ -3,8 +3,6 @@ import { SERVICES_PAGE_COPY } from "./services-page-content";
 
 const PAGE_GUTTER = "mx-4 sm:mx-8 lg:mx-18";
 const BRAND_BLUE = "#081A99";
-const BANNER_BG = "#001A41";
-
 type OfferingId = (typeof SERVICES_PAGE_COPY.offerings.cards)[number]["id"];
 type BannerCardId = (typeof SERVICES_PAGE_COPY.offerings.showcase.featureCards)[number]["id"];
 
@@ -166,12 +164,12 @@ export function ServicesPageOfferingsSection() {
   return (
     <section
       className="bg-white pt-14 sm:pt-16 lg:pt-20 pb-8 sm:pb-10 lg:pb-12"
-      aria-labelledby="services-offerings-heading"
+      aria-labelledby={offerings.sectionHeadingId}
     >
       <div className={PAGE_GUTTER}>
         <div className="mx-auto max-w-3xl text-center">
           <h2
-            id="services-offerings-heading"
+            id={offerings.sectionHeadingId}
             className="font-display text-[1.65rem] font-bold leading-tight text-[#1e3d6b] sm:text-[2rem] lg:text-[2.25rem]"
           >
             {offerings.headline}
@@ -196,7 +194,10 @@ export function ServicesPageOfferingsSection() {
         </ul>
       </div>
 
-      <div className="relative mt-14 w-full overflow-hidden sm:mt-16 lg:mt-20" style={{ backgroundColor: BANNER_BG }}>
+      <div
+        className="relative mt-14 w-full overflow-hidden sm:mt-16 lg:mt-20"
+        style={{ backgroundColor: offerings.bannerBackgroundColor }}
+      >
         <BannerWireframeDecor side="left" />
         <BannerWireframeDecor side="right" />
 

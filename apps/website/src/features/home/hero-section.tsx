@@ -198,7 +198,11 @@ const SlideLayer = ({ slide, animateIn, reduced, ctaFrom, ctaTo }: SlideLayerPro
         </span>
       </span>
 
-      <h1 id={leaving ? undefined : "hero-heading"} className={cx(titleClass, "text-white")} style={text()}>
+      <h1
+        id={leaving ? undefined : HERO_UI.sectionHeadingId}
+        className={cx(titleClass, "text-white")}
+        style={text()}
+      >
         {slide.titleLines.map((line) => (
           <span key={line} className="block whitespace-nowrap">
             <TitleLine text={line} accent={slide.accent} />
@@ -325,7 +329,7 @@ export function HeroSection() {
     <section
       ref={sectionRef}
       aria-roledescription="carousel"
-      aria-labelledby="hero-heading"
+      aria-labelledby={HERO_UI.sectionHeadingId}
       className="mx-4 my-6 sm:mx-8 lg:mx-18 lg:my-8"
     >
       <div className="relative isolate flex flex-col overflow-hidden rounded-[18px] bg-[#05072e] text-white md:h-[calc(100svh-136px)] md:max-h-[1000px] md:min-h-[560px] lg:h-[calc(100svh-152px)]">
@@ -380,7 +384,11 @@ export function HeroSection() {
 
         {/* ---------- Bottom rail: pagination left, trust points right ---------- */}
         <div className="relative z-[3] order-4 flex flex-col-reverse gap-5 px-6 pb-6 pt-2 sm:px-10 md:order-none md:flex-row md:items-end md:justify-between md:pb-8 md:pt-0 xl:px-[72px] xl:pb-10">
-          <div className="flex items-center gap-2" role="group" aria-label="Choose slide">
+          <div
+            className="flex items-center gap-2"
+            role="group"
+            aria-label={HERO_UI.slidePickerAriaLabel}
+          >
             {HERO_SLIDES.map((s, i) => {
               const isActive = i === active;
               return (

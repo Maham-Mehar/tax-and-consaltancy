@@ -1,15 +1,16 @@
 import Image from "next/image";
 import { styles } from "@/styles/style";
-import { chooseQubitarsSection, chooseQubitarsStats } from "@/data";
+import { ABOUT_PAGE_COPY } from "./about-page-content";
 
 const ChooseQubitars = () => {
-  const [c1, c2, c3, c4] = chooseQubitarsStats;
+  const { choose } = ABOUT_PAGE_COPY;
+  const [c1, c2, c3, c4] = choose.stats;
   return (
     <section className="relative mb-14 overflow-hidden md:mb-16 lg:mb-20 xl:mb-24">
       <div className="absolute inset-0">
         <Image
-          src={chooseQubitarsSection.bgImage}
-          alt=""
+          src={choose.bgImage}
+          alt={choose.bgImageAlt}
           fill
           className="object-cover"
           priority
@@ -21,10 +22,10 @@ const ChooseQubitars = () => {
       <div className={`relative z-10 ${styles.sectionPadding} pt-14 pb-14`}>
         <div className="text-center mb-8 md:mb-10 lg:mb-12 xl:mb-8">
           <h2 className={`${styles.h2} font-semibold font-outfit leading-tight text-white mb-4 `}>
-            {chooseQubitarsSection.title}
+            {choose.title}
           </h2>
           <p className={`${styles.p2} text-white/90 font-inter max-w-3xl mx-auto`}>
-            {chooseQubitarsSection.description}
+            {choose.description}
           </p>
         </div>
         <div className="max-w-lg lg:max-w-xl mx-auto">

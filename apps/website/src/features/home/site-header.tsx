@@ -191,7 +191,7 @@ export function SiteHeader() {
           type="button"
           className="relative z-10 flex h-10 w-10 items-center justify-center rounded-lg border border-ax-border bg-ax-surface text-ax-navy xl:hidden"
           aria-expanded={open}
-          aria-label={open ? "Close menu" : "Open menu"}
+          aria-label={open ? SITE_HEADER_COPY.menuCloseAriaLabel : SITE_HEADER_COPY.menuOpenAriaLabel}
           onClick={() => setOpen((v) => !v)}
         >
           <span className="sr-only">Menu</span>

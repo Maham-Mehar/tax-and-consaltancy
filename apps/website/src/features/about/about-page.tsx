@@ -1,10 +1,11 @@
+import { FaqSection } from "@/features/home/sections/faq-section";
 import { AboutPageBanner } from "./about-page-banner";
+import ChooseQubitars from "./about-page-choose";
+import { ABOUT_PAGE_COPY } from "./about-page-content";
 import { AboutPageIntro } from "./about-page-intro";
 import { AboutPageMission } from "./about-page-mission";
 import { AboutPageServices } from "./about-page-services";
-import ChooseQubitars from "./about-page-choose";
 import { AboutPageVision } from "./about-page-vision";
-import { FaqSection } from "@/features/home/sections/faq-section";
 
 export function AboutPage() {
   return (
@@ -15,7 +16,7 @@ export function AboutPage() {
       <ChooseQubitars />
       <AboutPageMission />
       <AboutPageVision />
-      <FaqSection />
+      <FaqSection copy={ABOUT_PAGE_COPY.faq.copy} items={ABOUT_PAGE_COPY.faq.items} />
     </div>
   );
 }

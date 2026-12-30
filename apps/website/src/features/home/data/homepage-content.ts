@@ -14,10 +14,14 @@ export const HERO_UI = {
   eyebrowLead: "Accutax Helps You",
   trustRailLabel: "Why Accutax",
   brandSlideCta: { label: "Get Started", href: "/book-a-consultation" },
+  slidePickerAriaLabel: "Choose slide",
+  sectionHeadingId: "hero-heading",
 } as const;
 
 export const SITE_HEADER_COPY = {
   logoAlt: "AccuTax",
+  menuOpenAriaLabel: "Open menu",
+  menuCloseAriaLabel: "Close menu",
   consultationHref: "/book-a-consultation",
   nav: [
     { label: "Home", href: "/" },
@@ -315,6 +319,8 @@ export const TOOL_RESOURCES = [
 export const FAQ_COPY = {
   eyebrow: "FAQ",
   h2: "Your Questions, Answered",
+  sectionId: "faqs",
+  headingId: "faq-heading",
 } as const;
 
 export const FAQ_ITEMS = [

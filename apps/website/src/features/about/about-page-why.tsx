@@ -37,8 +37,8 @@ export function AboutPageWhy() {
 
             <div className="relative mt-8 aspect-[4/3] max-w-xl overflow-hidden rounded-2xl shadow-[0_24px_60px_-32px_rgba(12,45,90,0.35)] sm:mt-10">
               <Image
-                src="/images/accutax-about-consultation.jpg"
-                alt={why.imageAlt}
+                src={why.image.src}
+                alt={why.image.alt}
                 fill
                 className="object-cover object-center"
                 sizes="(max-width: 1024px) 100vw, 480px"
@@ -47,7 +47,7 @@ export function AboutPageWhy() {
               <button
                 type="button"
                 className="absolute left-1/2 top-1/2 flex h-14 w-14 -translate-x-1/2 -translate-y-1/2 items-center justify-center rounded-full bg-white/95 text-[#0088fc] shadow-lg transition hover:scale-105"
-                aria-label="Play introduction video"
+                aria-label={why.videoPlayLabel}
               >
                 <svg viewBox="0 0 24 24" className="ml-1 h-6 w-6" fill="currentColor" aria-hidden>
                   <path d="M8 5v14l11-7L8 5z" />

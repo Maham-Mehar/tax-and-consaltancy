@@ -1,15 +1,13 @@
 import Image from "next/image";
 import { AboutSectionTwoLineTitle } from "./about-section-heading";
-import { ABOUT_PAGE_COPY } from "./about-page-content";
+import { ABOUT_PAGE_COPY, type AboutExperienceSectionCopy } from "./about-page-content";
 
 const PAGE_GUTTER = "mx-4 sm:mx-8 lg:mx-18";
 
-type StoryHighlight = (typeof ABOUT_PAGE_COPY.story.highlights)[number];
-
-const STORY_WAVE_LAYER_SRC = "/images/layer-waves.png";
+type StoryHighlight = AboutExperienceSectionCopy["highlights"][number];
 
 /** Wave PNG — full-bleed left (outside page gutter); collage photos unchanged. */
-function ExperienceWaveDecor() {
+function ExperienceWaveDecor({ waveLayerSrc }: { waveLayerSrc: string }) {
   return (
     <div
       className="pointer-events-none absolute top-[14.75rem] left-0 z-0 h-[15.5rem] w-[21rem] sm:top-[15.25rem] sm:h-[16.5rem] sm:w-[23rem] lg:top-[13.75rem] lg:h-[17.5rem] lg:w-[25rem]"
@@ -17,7 +15,7 @@ function ExperienceWaveDecor() {
     >
       <div className="relative h-full w-full overflow-hidden">
         <Image
-          src={STORY_WAVE_LAYER_SRC}
+          src={waveLayerSrc}
           alt=""
           fill
           className="origin-bottom-left scale-[1.14] object-contain object-left-bottom"
@@ -65,8 +63,7 @@ function HighlightIcon({ id }: { id: StoryHighlight["id"] }) {
 const STORY_IMAGE_SIZE =
   "aspect-[10/7.75] w-[62%] max-h-[17rem] overflow-hidden rounded-[10px] sm:max-h-[18rem] sm:rounded-xl lg:max-h-[18rem]";
 
-function StoryCollage() {
-  const { story } = ABOUT_PAGE_COPY;
+function StoryCollage({ story }: { story: AboutExperienceSectionCopy }) {
   const { images, badgeValue, badgeLines } = story;
 
   return (
@@ -126,33 +123,35 @@ function SignatureMark() {
   );
 }
 
-export function AboutPageExperienceSection() {
-  const { story } = ABOUT_PAGE_COPY;
-
+export function AboutPageExperienceSection({
+  copy = ABOUT_PAGE_COPY.story,
+}: {
+  copy?: AboutExperienceSectionCopy;
+}) {
   return (
     <div className="relative w-full overflow-x-clip bg-white">
-      <ExperienceWaveDecor />
+      <ExperienceWaveDecor waveLayerSrc={copy.waveLayerSrc} />
       <section
         className={`${PAGE_GUTTER} pb-14 pt-2 sm:pb-16 sm:pt-4 lg:pb-20 lg:pt-6`}
-        aria-labelledby="about-story-heading"
+        aria-labelledby={copy.sectionHeadingId}
       >
       <div className="relative z-10 grid items-center gap-4 lg:grid-cols-12 lg:gap-0 xl:gap-0">
         <div className="-mt-8 lg:col-span-7 lg:-mt-16 lg:ml-5 lg:pl-2 xl:-mt-[3.1rem] xl:ml-3 xl:pl-4">
-          <StoryCollage />
+          <StoryCollage story={copy} />
         </div>
 
         <div className="lg:col-span-5 lg:-ml-8 lg:py-4 xl:-ml-10">
           <AboutSectionTwoLineTitle
-            id="about-story-heading"
-            line1={story.titleLine1}
-            line2={story.titleLine2}
+            id={copy.sectionHeadingId}
+            line1={copy.titleLine1}
+            line2={copy.titleLine2}
           />
           <p className="mt-6 max-w-xl text-sm leading-[1.9] text-[#6b7280] sm:text-[0.9375rem] lg:mt-7">
-            {story.description}
+            {copy.description}
           </p>
 
           <ul className="mt-9 space-y-8 sm:mt-10 sm:space-y-9">
-            {story.highlights.map((item) => (
+            {copy.highlights.map((item) => (
               <li key={item.id} className="flex gap-5">
                 <HighlightIcon id={item.id} />
                 <div className="min-w-0 pt-0.5">
@@ -169,8 +168,8 @@ export function AboutPageExperienceSection() {
             <SignatureMark />
             <span className="h-14 w-px shrink-0 bg-[#d1d5db]" aria-hidden />
             <div>
-              <p className="font-display text-base font-bold text-[#111827]">{story.signature.name}</p>
-              <p className="mt-1 text-sm text-[#6b7280]">{story.signature.role}</p>
+              <p className="font-display text-base font-bold text-[#111827]">{copy.signature.name}</p>
+              <p className="mt-1 text-sm text-[#6b7280]">{copy.signature.role}</p>
             </div>
           </div>
         </div>

@@ -1,3 +1,51 @@
+import type { Metadata } from "next";
+
+const ABOUT_PAGE_FAQ_COPY = {
+  eyebrow: "FAQ",
+  h2: "Your Questions, Answered",
+  sectionId: "faqs",
+  headingId: "faq-heading",
+} as const;
+
+const ABOUT_PAGE_FAQ_ITEMS = [
+  {
+    question: "What services does Accutax provide?",
+    answer:
+      "Accutax provides support with tax return preparation and authorised filing, NTN registration, bookkeeping, business setup and agreed compliance work. We recommend a service scope based on your business and the help you need.",
+  },
+  {
+    question: "Who can work with Accutax?",
+    answer:
+      "We support business owners, SMEs, startups and freelancers in Pakistan. The appropriate service depends on your business activities, structure and financial records.",
+  },
+  {
+    question: "Does getting an NTN automatically make me an active taxpayer?",
+    answer:
+      "No. Tax registration, return filing and inclusion in the relevant Active Taxpayer List are separate matters. Accutax can help you review your registration, filing history and the next steps relevant to your circumstances.",
+  },
+  {
+    question: "What documents will I need?",
+    answer:
+      "The document list depends on the service. After understanding your requirements, we provide a checklist of the relevant identity, business, financial and previous filing records.",
+  },
+  {
+    question: "Can I get help with just one requirement?",
+    answer:
+      "Yes. You can discuss a specific task, such as a tax return or registration, or request an ongoing accounting and compliance plan.",
+  },
+  {
+    question: "How are professional fees decided?",
+    answer:
+      "Fees depend on the agreed scope, record volume and complexity of the work. Government fees, tax payments and other external charges are identified separately in your proposal.",
+  },
+] as const;
+
+export const ABOUT_PAGE_METADATA: Metadata = {
+  title: "About Us | AccuTax",
+  description:
+    "Learn how AccuTax supports business owners in Pakistan with tax, accounting, registrations and organised business advisory.",
+};
+
 export const ABOUT_PAGE_COPY = {
   breadcrumbs: { home: "Home", current: "About Us" },
   banner: {
@@ -26,6 +74,8 @@ export const ABOUT_PAGE_COPY = {
     ] as const,
   },
   story: {
+    waveLayerSrc: "/images/layer-waves.png",
+    sectionHeadingId: "about-story-heading",
     badgeValue: "20",
     badgeLines: ["Years Of", "Experience"] as const,
     images: {
@@ -105,6 +155,7 @@ export const ABOUT_PAGE_COPY = {
       "Honest scope, fees and timelines agreed before work begins",
     ] as const,
     cta: { label: "Book a Consultation", href: "/book-a-consultation" },
+    collageWorldMap: "/images/mission-dotted-world-map.svg",
     collage: [
       {
         src: "/images/accutax-about-consultation.jpg",
@@ -120,13 +171,54 @@ export const ABOUT_PAGE_COPY = {
       },
     ] as const,
   },
+  choose: {
+    title: "Why Choose AccuTax",
+    description:
+      "We combine clear scope, organised processes, and professional support to help you manage tax, accounting and compliance with confidence.",
+    bgImage: "/images/accutax-about-consultation.jpg",
+    bgImageAlt: "",
+    stats: [
+      {
+        src: "/images/choose-stat-retention.svg",
+        value: "95%",
+        title: "Client Retention",
+        description:
+          "Clear scope and steady delivery that build honest, lasting client relationships.",
+      },
+      {
+        src: "/images/choose-stat-reach.svg",
+        value: "100K+",
+        title: "User Impacted",
+        description: "",
+      },
+      {
+        src: "/images/choose-stat-efficiency.svg",
+        value: "90%",
+        title: "Faster Delivery",
+        description:
+          "Organised workflows and clear checklists that save time and keep your filings on track.",
+      },
+      {
+        src: "/images/choose-stat-partner.svg",
+        value: "10/10",
+        title: "Preferred Partner",
+        description: "",
+      },
+    ] as const,
+  },
   services: {
+    sectionHeadingId: "about-services-heading",
     eyebrow: "Our Services",
     headlineLead: "Tax, Registration &",
     headlineAccent: "Business Support",
     description:
       "From income tax filing and NTN registration to bookkeeping and company setup — choose focused help for a single requirement or structured support as your business grows.",
     cta: { label: "View All Services", href: "/services" },
+    carousel: {
+      autoSlideMs: 4500,
+      slideTransitionMs: 550,
+      regionAriaLabel: "Service highlights",
+    },
     cards: [
       {
         title: "Income Tax & FBR",
@@ -198,7 +290,11 @@ export const ABOUT_PAGE_COPY = {
   why: {
     eyebrow: "Why Choose Us?",
     headline: "Why Choose AccuTax for Your Tax & Business Support?",
-    imageAlt: "AccuTax consultant supporting a client",
+    image: {
+      src: "/images/accutax-about-consultation.jpg",
+      alt: "AccuTax consultant supporting a client",
+    },
+    videoPlayLabel: "Play introduction video",
     cards: [
       {
         title: "Certified Professional Support",
@@ -222,4 +318,10 @@ export const ABOUT_PAGE_COPY = {
       },
     ] as const,
   },
+  faq: {
+    copy: ABOUT_PAGE_FAQ_COPY,
+    items: ABOUT_PAGE_FAQ_ITEMS,
+  },
 } as const;
+
+export type AboutExperienceSectionCopy = (typeof ABOUT_PAGE_COPY)["story"];

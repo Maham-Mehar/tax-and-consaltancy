@@ -1,12 +1,8 @@
-import type { Metadata } from "next";
 import { MarketingShell } from "@/components/layouts/marketing-shell";
 import { AboutPage } from "@/features/about/about-page";
+import { ABOUT_PAGE_METADATA } from "@/features/about/about-page-content";
 
-export const metadata: Metadata = {
-  title: "About Us | AccuTax",
-  description:
-    "Learn how AccuTax supports business owners in Pakistan with tax, accounting, registrations and organised business advisory.",
-};
+export const metadata = ABOUT_PAGE_METADATA;
 
 export default function AboutRoutePage() {
   return (

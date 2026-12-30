@@ -10,9 +10,6 @@ import { ServicesShowcaseCategoryTabs } from "./services-showcase-category-tabs"
 
 type TabId = (typeof SERVICES_PAGE_COPY.madeClear.tabs)[number]["id"];
 
-const PRIMARY_CTA = { label: "Book a Consultation", href: "/book-a-consultation" } as const;
-const MEDIA_CTA = { label: "Tax Clarity Starts Here", href: "/book-a-consultation" } as const;
-
 type ServicesPageSplitShowcaseProps = {
   eyebrow: string;
   gridPaddingClass: string;
@@ -80,7 +77,7 @@ export function ServicesPageSplitShowcase({
             <AboutSectionEyebrow className="text-[#3dd4ff]">{eyebrow}</AboutSectionEyebrow>
             <AboutSectionTwoLineTitle
               key={activeId}
-              id="about-services-heading"
+              id={splitBlock.sectionHeadingId}
               line1={panel.headlineLine1}
               line2={panel.headlineLine2}
               className="mt-4 text-white"
@@ -91,8 +88,8 @@ export function ServicesPageSplitShowcase({
             >
               {panel.description}
             </p>
-            <OutlineArrowLink href={PRIMARY_CTA.href} className="mt-8 sm:mt-9">
-              {PRIMARY_CTA.label}
+            <OutlineArrowLink href={splitBlock.primaryCta.href} className="mt-8 sm:mt-9">
+              {splitBlock.primaryCta.label}
             </OutlineArrowLink>
           </div>
         </div>
@@ -111,14 +108,15 @@ export function ServicesPageSplitShowcase({
             </div>
 
             <Link
-              href={MEDIA_CTA.href}
+              href={splitBlock.mediaCta.href}
               className="group absolute bottom-4 right-4 z-20 flex max-w-[min(100%,17rem)] items-center gap-0 overflow-hidden rounded-lg bg-white shadow-[0_16px_48px_-20px_rgba(7,22,48,0.45)] transition hover:shadow-[0_20px_56px_-18px_rgba(0,23,50,0.4)] sm:bottom-6 sm:right-6"
             >
               <span className="px-4 py-3.5 font-display text-sm font-semibold text-[#001732] sm:px-5 sm:text-[0.9375rem]">
-                {MEDIA_CTA.label}
+                {splitBlock.mediaCta.label}
               </span>
               <span
-                className="flex h-full min-h-[3.25rem] w-[3.25rem] shrink-0 items-center justify-center bg-[#001732] text-white transition group-hover:bg-[#0a2a4d] sm:min-h-[3.5rem] sm:w-[3.5rem]"
+                className="flex h-full min-h-[3.25rem] w-[3.25rem] shrink-0 items-center justify-center text-white transition group-hover:bg-[#0a2a4d] sm:min-h-[3.5rem] sm:w-[3.5rem]"
+                style={{ backgroundColor: splitBlock.panelBackgroundColor }}
                 aria-hidden
               >
                 <span className="flex h-9 w-9 items-center justify-center rounded-full border-2 border-white/90">

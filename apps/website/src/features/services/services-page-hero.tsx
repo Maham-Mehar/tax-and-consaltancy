@@ -12,7 +12,7 @@ export function ServicesPageHero() {
   const { hero, breadcrumbs } = SERVICES_PAGE_COPY;
 
   return (
-    <section className="bg-white" aria-labelledby="services-hero-heading">
+    <section className="bg-white" aria-labelledby={hero.sectionHeadingId}>
       <div className="relative h-[12.5rem] sm:h-[16rem] md:h-[18.5rem] lg:h-[21rem]">
         <Image
           src={hero.image.src}
@@ -35,7 +35,7 @@ export function ServicesPageHero() {
           style={{ clipPath: TITLE_PLAQUE_CLIP }}
         >
           <h1
-            id="services-hero-heading"
+            id={hero.sectionHeadingId}
             className="font-display text-[1.65rem] font-bold uppercase tracking-[0.06em] text-white sm:text-[2rem] md:text-[2.35rem] lg:text-[2.5rem]"
           >
             {hero.title}

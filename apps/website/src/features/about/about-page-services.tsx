@@ -9,8 +9,9 @@ import { AboutSectionEyebrow } from "./about-section-heading";
 import { AboutPageServicesSplit } from "./about-page-services-split";
 
 const PAGE_GUTTER = "mx-4 sm:mx-8 lg:mx-18";
-const AUTO_SLIDE_MS = 4500;
-const SLIDE_MS = 550;
+
+const ABOUT_SERVICES_AUTO_SLIDE_MS = ABOUT_PAGE_COPY.services.carousel.autoSlideMs;
+const ABOUT_SERVICES_SLIDE_MS = ABOUT_PAGE_COPY.services.carousel.slideTransitionMs;
 
 type ServiceCard = (typeof ABOUT_PAGE_COPY.services.cards)[number];
 
@@ -197,7 +198,7 @@ function AboutPageServicesCarousel() {
   }, [suppressSizeTween, offsetIndex]);
 
   useEffect(() => {
-    const id = window.setInterval(advanceSlide, AUTO_SLIDE_MS);
+    const id = window.setInterval(advanceSlide, ABOUT_SERVICES_AUTO_SLIDE_MS);
     return () => window.clearInterval(id);
   }, [advanceSlide]);
 
@@ -212,7 +213,10 @@ function AboutPageServicesCarousel() {
   };
 
   return (
-    <section className="relative overflow-x-clip bg-white py-14 sm:py-16 lg:py-20" aria-labelledby="about-services-heading">
+    <section
+      className="relative overflow-x-clip bg-white py-14 sm:py-16 lg:py-20"
+      aria-labelledby={services.sectionHeadingId}
+    >
       <div
         className="pointer-events-none absolute -right-16 top-6 h-56 w-56 rounded-full border border-[#0088fc]/12 sm:-right-8 sm:top-10 sm:h-72 sm:w-72"
         aria-hidden
@@ -226,7 +230,7 @@ function AboutPageServicesCarousel() {
           <div className="col-span-12 lg:col-span-5">
             <AboutSectionEyebrow>{services.eyebrow}</AboutSectionEyebrow>
             <h2
-              id="about-services-heading"
+              id={services.sectionHeadingId}
               className="mt-3 font-display text-[1.85rem] font-bold leading-[1.1] tracking-tight text-ax-navy sm:text-[2.15rem] lg:mt-4 lg:text-[2.35rem] xl:text-[2.55rem]"
             >
               {services.headlineLead}
@@ -244,7 +248,7 @@ function AboutPageServicesCarousel() {
             <div
               className="w-full max-w-[44rem] overflow-hidden sm:max-w-[46rem] lg:max-w-none"
               role="region"
-              aria-label="Service highlights"
+              aria-label={services.carousel.regionAriaLabel}
               aria-live="polite"
             >
               <div className="flex min-h-[18.5rem] items-center sm:min-h-[20rem] lg:min-h-[20.5rem]">
@@ -253,7 +257,9 @@ function AboutPageServicesCarousel() {
                   className="flex w-max items-center gap-2.5 sm:gap-3"
                   style={{
                     transform: `translate3d(${translateX}px, 0, 0)`,
-                    transition: slideTransition ? `transform ${SLIDE_MS}ms ease-in-out` : "none",
+                    transition: slideTransition
+                      ? `transform ${ABOUT_SERVICES_SLIDE_MS}ms ease-in-out`
+                      : "none",
                   }}
                   onTransitionEnd={handleTrackTransitionEnd}
                 >

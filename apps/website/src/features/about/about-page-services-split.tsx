@@ -2,8 +2,6 @@ import { ServicesPageSplitShowcase } from "@/features/services/services-page-spl
 import { SERVICES_PAGE_COPY } from "@/features/services/services-page-content";
 
 const PAGE_GUTTER = "mx-4 sm:mx-8 lg:mx-18";
-const PANEL_SERVICES_NAVY = "#001732";
-
 const showcaseFrameClass =
   "relative aspect-[16/10] max-h-[21rem] w-full overflow-hidden rounded-none shadow-[0_32px_80px_-36px_rgba(7,22,48,0.55)] sm:max-h-[18.75rem] sm:aspect-[16/11] lg:max-h-[27.25rem] lg:aspect-[4/3]";
 const gridPaddingClass =
@@ -15,12 +13,15 @@ const imageColumnClass = "relative z-10 lg:col-span-7 lg:col-start-6 lg:pl-6 xl:
 /** Services page: split navy panel + rotating showcase. */
 export function AboutPageServicesSplit() {
   return (
-    <section className="relative overflow-x-clip" aria-labelledby="about-services-heading">
+    <section
+      className="relative overflow-x-clip"
+      aria-labelledby={SERVICES_PAGE_COPY.splitBlock.sectionHeadingId}
+    >
       <div className="relative lg:min-h-[min(29.25rem,80vh)]">
         <div className="absolute inset-y-0 right-0 hidden w-[52%] bg-white lg:block" aria-hidden />
         <div
           className="absolute inset-y-0 left-0 w-full lg:w-[58%] xl:w-[56%]"
-          style={{ backgroundColor: PANEL_SERVICES_NAVY }}
+          style={{ backgroundColor: SERVICES_PAGE_COPY.splitBlock.panelBackgroundColor }}
           aria-hidden
         >
           <div

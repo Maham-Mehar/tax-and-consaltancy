@@ -30,7 +30,7 @@ function MissionCircleCollage({
   return (
     <div className="relative mx-auto aspect-square w-full max-w-[22rem] overflow-visible sm:max-w-[26rem] lg:mx-0 lg:max-w-[32rem] xl:max-w-[34rem]">
       <img
-        src="/images/mission-dotted-world-map.svg"
+        src={ABOUT_PAGE_COPY.mission.collageWorldMap}
         alt=""
         aria-hidden
         className="pointer-events-none absolute left-[9%] z-0 h-[168%] w-auto max-w-[92%] object-contain object-left opacity-[0.55] sm:h-[185%] sm:max-w-[86%] -top-40 lg:-top-36 lg:h-[142%] lg:max-w-[82%]"
